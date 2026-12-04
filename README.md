@@ -23,6 +23,10 @@ make time-cold                       # time a no-cache build + run
 
 The container runs with `--network none`. No API key or external service is used.
 
+Measured at M1: no-cache build plus sample run from a fresh clone took **7.3 s**
+(i7-13700H laptop, base image already downloaded). A machine without the base
+image must also pull it (about 43 MB compressed for linux/amd64).
+
 ## Execution flow
 
 ```

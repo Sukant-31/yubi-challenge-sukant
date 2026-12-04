@@ -26,3 +26,13 @@ AI tool: Claude Sonnet 5.5 through Claude Code.
 - **Lesson:** Hand-written examples all had agent speech after 19:00, so only the
   randomised comparison exposed it. It also shows the generator and engine share
   an author but can still disagree.
+
+## 3. Cleanup command stopped by a safety check (M1)
+- **Mistake:** The AI put a recursive delete of a shell-variable path in the same
+  command as the docs, commit and timing steps.
+- **How found:** Claude Code's safety check refused the whole command. A second
+  attempt with a long inline script was also refused because it could not be parsed.
+- **Fix:** Wrote files with the editor tool, ran git separately, and cloned into a
+  new `mktemp` directory so nothing had to be deleted.
+- **Lesson:** Do not bundle unrelated steps, and do not delete when a fresh
+  directory works.
