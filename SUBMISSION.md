@@ -24,7 +24,8 @@ TODO
 TODO
 
 ## 6. Empirical Benchmarks & Performance Metrics
-TODO
+TODO: load and accuracy results (M4). Measured so far on an i7-13700H laptop:
+no-cache build to finished sample audit, 18.8 s.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 TODO

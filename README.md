@@ -31,6 +31,11 @@ WORKERS=4 make run                     # more workers
 
 No API key or external service is used at run time.
 
+Measured at M3: no-cache build, stack start and sample run from a fresh clone
+took **18.8 s** (i7-13700H laptop, base images already downloaded). A machine
+without them must also pull about 176 MB compressed (PostgreSQL 116, Python 43,
+Redis 16; linux/amd64). That download was not timed.
+
 | Endpoint | Purpose |
 |---|---|
 | `POST /calls` | body: one JSON call per line; `202` once stored durably |
