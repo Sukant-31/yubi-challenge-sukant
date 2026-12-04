@@ -1,0 +1,9 @@
+# Private, never committed
+LEARNING.md
+assignment.pdf
+
+__pycache__/
+*.pyc
+.pytest_cache/
+out/
+.env
