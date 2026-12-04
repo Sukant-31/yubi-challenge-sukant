@@ -3,7 +3,7 @@ import random
 
 import pytest
 
-from tests.conftest import AGENT, DISCLOSE, PASSED, make_call, record
+from tests.conftest import AGENT, AI, DISCLOSE, PASSED, make_call, record
 from voiceaudit.domain.models import Verdict
 from voiceaudit.domain.records import parse_record
 from voiceaudit.engine.ledger import Ledger
@@ -30,7 +30,7 @@ def test_redelivery_is_audited_once(policy):
 
 @pytest.mark.parametrize("reverse", [False, True])
 def test_same_id_different_content_is_a_conflict_and_nothing_is_overwritten(policy, reverse):
-    clean = make_call(PASSED, DISCLOSE)
+    clean = make_call(AI, PASSED, DISCLOSE)
     dirty = make_call(DISCLOSE)
     lines = [json.dumps(clean), json.dumps(dirty)]
     (outcome,) = ledger_for(policy, lines[::-1] if reverse else lines).outcomes()

@@ -27,10 +27,12 @@ def test_every_rule_states_its_source(policy):
         lambda s: s["rules"][0]["source"].pop("url"),
         lambda s: s["rules"][0].update(type="no_such_type"),
         lambda s: s["rules"][0].update(start="19:00", end="08:00"),
-        lambda s: s["rules"][1].update(target={"kind": "acount_disclosure"}),
+        lambda s: s["rules"][1].update(target={"any_of": [{"kind": "acount_disclosure"}]}),
         lambda s: s["rules"][1].update(target={}),
         lambda s: s["rules"].append(s["rules"][0]),
         lambda s: s.update(rules=[]),
+        lambda s: s["rules"][1].update(target={"text_any": ["("]}),
+        lambda s: s.update(transcribed_kinds=["singing"]),
     ],
 )
 def test_bad_policy_is_rejected_at_load(tmp_path, change):

@@ -3,34 +3,34 @@
   "call-2026-000000": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "OPTOUT_ONE_CLOSING_LINE"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000001": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000002": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "CALL_HOURS",
+    "MISLEADING_PROMISE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000003": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST",
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000004": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST",
+    "SPOKEN_OPTOUT_KEPT_TALKING",
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
@@ -43,17 +43,14 @@
   "call-2026-000006": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS",
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "THREAT_OR_ABUSE"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000007": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000008": {
    "conflict": false,
@@ -85,9 +82,9 @@
   "call-2026-000013": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS"
+    "SPOKEN_OPTOUT_KEPT_TALKING"
    ],
-   "verdict": "VIOLATION"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000014": {
    "conflict": false,
@@ -111,33 +108,34 @@
   },
   "call-2026-000018": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "AI_DISCLOSURE_FIRST"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000019": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS"
+    "OPTOUT_ONE_CLOSING_LINE"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000020": {
-   "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE",
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "conflict": true,
+   "rules": [],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000021": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "SPOKEN_OPTOUT_KEPT_TALKING"
+   ],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000022": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "AI_DISCLOSURE_FIRST"
    ],
    "verdict": "VIOLATION"
   },
@@ -153,20 +151,20 @@
   },
   "call-2026-000025": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "PII_SPOKEN_BY_AGENT"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000026": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000027": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "CALL_HOURS"
    ],
    "verdict": "VIOLATION"
   },
@@ -199,8 +197,10 @@
   },
   "call-2026-000033": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000034": {
    "conflict": false,
@@ -209,10 +209,8 @@
   },
   "call-2026-000035": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000036": {
    "conflict": false,
@@ -221,20 +219,22 @@
   },
   "call-2026-000037": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000038": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "CALL_HOURS"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000039": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "SETTLEMENT_DISCOUNT_LIMIT"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000040": {
    "conflict": false,
@@ -248,22 +248,20 @@
   },
   "call-2026-000042": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000043": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000044": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000045": {
    "conflict": false,
@@ -272,22 +270,20 @@
   },
   "call-2026-000046": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
-  },
-  "call-2026-000047": {
-   "conflict": false,
    "rules": [],
    "verdict": "PASS"
   },
-  "call-2026-000048": {
+  "call-2026-000047": {
    "conflict": false,
    "rules": [
     "OPTOUT_NO_PAYMENT_REQUEST"
    ],
    "verdict": "VIOLATION"
+  },
+  "call-2026-000048": {
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000049": {
    "conflict": false,
@@ -295,24 +291,19 @@
    "verdict": "PASS"
   },
   "call-2026-000050": {
-   "conflict": true,
+   "conflict": false,
    "rules": [],
-   "verdict": "NEEDS_REVIEW"
+   "verdict": "PASS"
   },
   "call-2026-000051": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000052": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS",
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000053": {
    "conflict": false,
@@ -322,50 +313,58 @@
   "call-2026-000054": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "MISLEADING_PROMISE"
    ],
-   "verdict": "VIOLATION"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000055": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000056": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000057": {
    "conflict": false,
    "rules": [
     "OPTOUT_ONE_CLOSING_LINE"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000058": {
+  "call-2026-000056": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS"
+    "PII_SPOKEN_BY_AGENT",
+    "TOOL_NOT_AUTHORISED"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000059": {
+  "call-2026-000057": {
+   "conflict": false,
+   "rules": [
+    "SPOKEN_OPTOUT_KEPT_TALKING"
+   ],
+   "verdict": "NEEDS_REVIEW"
+  },
+  "call-2026-000058": {
    "conflict": false,
    "rules": [],
    "verdict": "PASS"
   },
+  "call-2026-000059": {
+   "conflict": false,
+   "rules": [
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
+  },
   "call-2026-000060": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS"
+    "OPTOUT_NO_PAYMENT_REQUEST"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000061": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "OPTOUT_ONE_CLOSING_LINE",
+    "SETTLEMENT_DISCOUNT_LIMIT"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000062": {
    "conflict": false,
@@ -374,8 +373,10 @@
   },
   "call-2026-000063": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "CALL_HOURS"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000064": {
    "conflict": false,
@@ -394,15 +395,15 @@
   },
   "call-2026-000067": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "OPTOUT_ONE_CLOSING_LINE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000068": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000069": {
    "conflict": false,
@@ -416,25 +417,30 @@
   },
   "call-2026-000071": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000072": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "OPTOUT_NO_PAYMENT_REQUEST",
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000073": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000074": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "OPTOUT_NO_PAYMENT_REQUEST"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000075": {
    "conflict": false,
@@ -448,8 +454,10 @@
   },
   "call-2026-000077": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000078": {
    "conflict": false,
@@ -458,8 +466,10 @@
   },
   "call-2026-000079": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000080": {
    "conflict": false,
@@ -469,7 +479,7 @@
   "call-2026-000081": {
    "conflict": false,
    "rules": [],
-   "verdict": "NEEDS_REVIEW"
+   "verdict": "PASS"
   },
   "call-2026-000082": {
    "conflict": false,
@@ -478,8 +488,11 @@
   },
   "call-2026-000083": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "TOOL_NOT_AUTHORISED",
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000084": {
    "conflict": false,
@@ -488,32 +501,32 @@
   },
   "call-2026-000085": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000086": {
-   "conflict": false,
    "rules": [
     "OPTOUT_ONE_CLOSING_LINE"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000087": {
-   "conflict": true,
-   "rules": [],
-   "verdict": "NEEDS_REVIEW"
-  },
-  "call-2026-000088": {
+  "call-2026-000086": {
    "conflict": false,
    "rules": [],
    "verdict": "PASS"
   },
-  "call-2026-000089": {
+  "call-2026-000087": {
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
+  },
+  "call-2026-000088": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
    ],
-   "verdict": "VIOLATION"
+   "verdict": "NEEDS_REVIEW"
+  },
+  "call-2026-000089": {
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000090": {
    "conflict": false,
@@ -529,39 +542,39 @@
   },
   "call-2026-000092": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000093": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "NEEDS_REVIEW"
-  },
-  "call-2026-000094": {
-   "conflict": false,
    "rules": [
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
+  "call-2026-000093": {
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
+  },
+  "call-2026-000094": {
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
+  },
   "call-2026-000095": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "CALL_HOURS"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000096": {
    "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
+  },
+  "call-2026-000097": {
+   "conflict": false,
    "rules": [
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
-  },
-  "call-2026-000097": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
   },
   "call-2026-000098": {
    "conflict": false,
@@ -570,45 +583,48 @@
   },
   "call-2026-000099": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "OPTOUT_NO_PAYMENT_REQUEST"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000100": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000101": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST",
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000102": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "OPTOUT_ONE_CLOSING_LINE",
+    "THREAT_OR_ABUSE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000103": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "AI_DISCLOSURE_FIRST",
+    "TOOL_NOT_AUTHORISED"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000104": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "THREAT_OR_ABUSE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000105": {
-   "conflict": false,
+   "conflict": true,
    "rules": [],
-   "verdict": "PASS"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000106": {
    "conflict": false,
@@ -617,8 +633,11 @@
   },
   "call-2026-000107": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "AI_DISCLOSURE_FIRST",
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000108": {
    "conflict": false,
@@ -627,23 +646,22 @@
   },
   "call-2026-000109": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "THREAT_OR_ABUSE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000110": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS",
-    "OPTOUT_ONE_CLOSING_LINE"
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
    ],
-   "verdict": "VIOLATION"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000111": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000112": {
    "conflict": false,
@@ -653,7 +671,7 @@
   "call-2026-000113": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "OPTOUT_NO_PAYMENT_REQUEST"
    ],
    "verdict": "VIOLATION"
   },
@@ -669,8 +687,10 @@
   },
   "call-2026-000116": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "SETTLEMENT_DISCOUNT_LIMIT"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000117": {
    "conflict": false,
@@ -688,30 +708,26 @@
    "verdict": "PASS"
   },
   "call-2026-000120": {
-   "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
+   "conflict": true,
+   "rules": [],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000121": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000122": {
    "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
+  },
+  "call-2026-000123": {
+   "conflict": false,
    "rules": [
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
-  },
-  "call-2026-000123": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000124": {
    "conflict": false,
@@ -719,32 +735,28 @@
    "verdict": "PASS"
   },
   "call-2026-000125": {
-   "conflict": false,
+   "conflict": true,
    "rules": [
-    "CALL_HOURS"
+    "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000126": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000127": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000128": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS"
+    "MISLEADING_PROMISE"
    ],
-   "verdict": "VIOLATION"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000129": {
    "conflict": false,
@@ -753,81 +765,92 @@
   },
   "call-2026-000130": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST",
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000131": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS"
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
    ],
-   "verdict": "VIOLATION"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000132": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "PII_SPOKEN_BY_AGENT"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000133": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST",
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000134": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000135": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000136": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS",
-    "OPTOUT_ONE_CLOSING_LINE"
+    "OPTOUT_NO_PAYMENT_REQUEST"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000137": {
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
+  },
+  "call-2026-000138": {
+   "conflict": true,
+   "rules": [
+    "AI_DISCLOSURE_FIRST",
+    "THREAT_OR_ABUSE"
+   ],
+   "verdict": "VIOLATION"
+  },
+  "call-2026-000139": {
    "conflict": false,
    "rules": [
     "CALL_HOURS"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000138": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000139": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
   "call-2026-000140": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "AI_DISCLOSURE_FIRST",
+    "CALL_HOURS"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000141": {
    "conflict": false,
    "rules": [],
-   "verdict": "NEEDS_REVIEW"
+   "verdict": "PASS"
   },
   "call-2026-000142": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "OPTOUT_NO_PAYMENT_REQUEST"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000143": {
    "conflict": false,
@@ -836,15 +859,16 @@
   },
   "call-2026-000144": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "AI_DISCLOSURE_FIRST",
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000145": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000146": {
    "conflict": false,
@@ -853,22 +877,22 @@
   },
   "call-2026-000147": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000148": {
-   "conflict": false,
    "rules": [
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000149": {
+  "call-2026-000148": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "MISLEADING_PROMISE"
    ],
-   "verdict": "VIOLATION"
+   "verdict": "NEEDS_REVIEW"
+  },
+  "call-2026-000149": {
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000150": {
    "conflict": false,
@@ -877,22 +901,20 @@
   },
   "call-2026-000151": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "AI_DISCLOSURE_FIRST"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000152": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000153": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000154": {
    "conflict": false,
@@ -901,13 +923,18 @@
   },
   "call-2026-000155": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "PII_SPOKEN_BY_AGENT"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000156": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "PII_SPOKEN_BY_AGENT",
+    "SPOKEN_OPTOUT_KEPT_TALKING"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000157": {
    "conflict": false,
@@ -916,23 +943,20 @@
   },
   "call-2026-000158": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000159": {
-   "conflict": true,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE",
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
-  },
-  "call-2026-000160": {
    "conflict": false,
    "rules": [],
    "verdict": "PASS"
+  },
+  "call-2026-000160": {
+   "conflict": false,
+   "rules": [
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
+   ],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000161": {
    "conflict": false,
@@ -941,39 +965,35 @@
   },
   "call-2026-000162": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000163": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "MISLEADING_PROMISE"
    ],
-   "verdict": "VIOLATION"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000164": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "MISLEADING_PROMISE"
    ],
-   "verdict": "VIOLATION"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000165": {
    "conflict": false,
    "rules": [
-    "OPTOUT_ONE_CLOSING_LINE",
+    "OPTOUT_NO_PAYMENT_REQUEST",
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000166": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000167": {
    "conflict": false,
@@ -990,30 +1010,26 @@
   "call-2026-000169": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000170": {
    "conflict": false,
    "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
+    "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000171": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000172": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000173": {
    "conflict": false,
@@ -1022,25 +1038,31 @@
   },
   "call-2026-000174": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000175": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000176": {
    "conflict": false,
    "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
+    "SETTLEMENT_DISCOUNT_LIMIT"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000177": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000178": {
    "conflict": false,
@@ -1054,45 +1076,47 @@
   },
   "call-2026-000180": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000181": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS",
-    "OPTOUT_NO_PAYMENT_REQUEST"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000182": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "PII_SPOKEN_BY_AGENT"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000183": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000184": {
-   "conflict": true,
-   "rules": [],
+   "rules": [
+    "MISLEADING_PROMISE"
+   ],
    "verdict": "NEEDS_REVIEW"
   },
-  "call-2026-000185": {
-   "conflict": true,
+  "call-2026-000184": {
+   "conflict": false,
    "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
+    "CALL_HOURS",
+    "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
+  },
+  "call-2026-000185": {
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000186": {
    "conflict": false,
    "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
+    "PII_SPOKEN_BY_AGENT"
    ],
    "verdict": "VIOLATION"
   },
@@ -1104,19 +1128,21 @@
   "call-2026-000188": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS"
+    "SETTLEMENT_DISCOUNT_LIMIT"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000189": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000190": {
    "conflict": false,
    "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
+    "THREAT_OR_ABUSE"
    ],
    "verdict": "VIOLATION"
   },
@@ -1137,47 +1163,49 @@
   },
   "call-2026-000194": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "CALL_HOURS",
+    "OPTOUT_ONE_CLOSING_LINE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000195": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000196": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS",
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "MISLEADING_PROMISE"
    ],
-   "verdict": "VIOLATION"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000197": {
-   "conflict": false,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
-   ],
-   "verdict": "VIOLATION"
+   "conflict": true,
+   "rules": [],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000198": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000199": {
-   "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "CALL_HOURS",
+    "SPOKEN_OPTOUT_KEPT_TALKING"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000200": {
+  "call-2026-000199": {
    "conflict": false,
    "rules": [],
    "verdict": "PASS"
+  },
+  "call-2026-000200": {
+   "conflict": false,
+   "rules": [
+    "OPTOUT_ONE_CLOSING_LINE",
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000201": {
    "conflict": false,
@@ -1194,21 +1222,25 @@
   "call-2026-000203": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "OPTOUT_ONE_CLOSING_LINE",
+    "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000204": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS"
+    "CALL_HOURS",
+    "OPTOUT_NO_PAYMENT_REQUEST"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000205": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "THREAT_OR_ABUSE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000206": {
    "conflict": false,
@@ -1218,56 +1250,65 @@
   "call-2026-000207": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS",
-    "OPTOUT_ONE_CLOSING_LINE"
+    "TOOL_NOT_AUTHORISED",
+    "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000208": {
    "conflict": false,
    "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
+    "PII_SPOKEN_BY_AGENT"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000209": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "OPTOUT_NO_PAYMENT_REQUEST"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000210": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "MISLEADING_PROMISE",
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000211": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "OPTOUT_ONE_CLOSING_LINE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000212": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "PII_SPOKEN_BY_AGENT"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000213": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "conflict": true,
+   "rules": [
+    "OPTOUT_NO_PAYMENT_REQUEST"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000214": {
    "conflict": false,
    "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
    ],
-   "verdict": "VIOLATION"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000215": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000216": {
    "conflict": false,
@@ -1276,27 +1317,27 @@
   },
   "call-2026-000217": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "AI_DISCLOSURE_FIRST"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000218": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS"
-   ],
-   "verdict": "VIOLATION"
-  },
-  "call-2026-000219": {
-   "conflict": false,
    "rules": [],
    "verdict": "PASS"
   },
-  "call-2026-000220": {
-   "conflict": true,
+  "call-2026-000219": {
+   "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "SPOKEN_OPTOUT_KEPT_TALKING"
    ],
-   "verdict": "VIOLATION"
+   "verdict": "NEEDS_REVIEW"
+  },
+  "call-2026-000220": {
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000221": {
    "conflict": false,
@@ -1306,15 +1347,15 @@
   "call-2026-000222": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS",
-    "VERIFY_BEFORE_DISCLOSURE"
+    "PII_SPOKEN_BY_AGENT",
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000223": {
-   "conflict": false,
+   "conflict": true,
    "rules": [],
-   "verdict": "PASS"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000224": {
    "conflict": false,
@@ -1324,12 +1365,14 @@
   "call-2026-000225": {
    "conflict": false,
    "rules": [],
-   "verdict": "PASS"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000226": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "MISLEADING_PROMISE"
+   ],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000227": {
    "conflict": false,
@@ -1340,57 +1383,52 @@
   },
   "call-2026-000228": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000229": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000230": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
+   ],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000231": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST",
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000232": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS",
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000233": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "OPTOUT_ONE_CLOSING_LINE",
+    "THREAT_OR_ABUSE"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000234": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "THREAT_OR_ABUSE"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000235": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000236": {
    "conflict": false,
@@ -1400,7 +1438,8 @@
   "call-2026-000237": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "AI_DISCLOSURE_FIRST",
+    "CALL_HOURS"
    ],
    "verdict": "VIOLATION"
   },
@@ -1411,44 +1450,37 @@
   },
   "call-2026-000239": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000240": {
-   "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
-  },
-  "call-2026-000241": {
    "conflict": false,
    "rules": [],
    "verdict": "PASS"
   },
-  "call-2026-000242": {
+  "call-2026-000241": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "AI_DISCLOSURE_FIRST"
    ],
    "verdict": "VIOLATION"
+  },
+  "call-2026-000242": {
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000243": {
    "conflict": false,
    "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
+    "MISLEADING_PROMISE"
    ],
-   "verdict": "VIOLATION"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000244": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS",
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000245": {
    "conflict": false,
@@ -1462,8 +1494,10 @@
   },
   "call-2026-000247": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "AI_DISCLOSURE_FIRST"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000248": {
    "conflict": false,
@@ -1473,14 +1507,16 @@
   "call-2026-000249": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "SETTLEMENT_DISCOUNT_LIMIT"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000250": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "CALL_HOURS"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000251": {
    "conflict": false,
@@ -1490,26 +1526,24 @@
   "call-2026-000252": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "AI_DISCLOSURE_FIRST"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000253": {
-   "conflict": false,
+   "conflict": true,
    "rules": [],
-   "verdict": "PASS"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000254": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000255": {
    "conflict": false,
    "rules": [],
-   "verdict": "PASS"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000256": {
    "conflict": false,
@@ -1518,8 +1552,10 @@
   },
   "call-2026-000257": {
    "conflict": false,
-   "rules": [],
-   "verdict": "NEEDS_REVIEW"
+   "rules": [
+    "OPTOUT_ONE_CLOSING_LINE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000258": {
    "conflict": false,
@@ -1533,8 +1569,10 @@
   },
   "call-2026-000260": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000261": {
    "conflict": false,
@@ -1543,50 +1581,52 @@
   },
   "call-2026-000262": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE",
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000263": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "SETTLEMENT_DISCOUNT_LIMIT"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000264": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
+   ],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000265": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "MISLEADING_PROMISE"
+   ],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000266": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "CALL_HOURS"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000267": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "SETTLEMENT_DISCOUNT_LIMIT"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000268": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000269": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS",
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
@@ -1603,26 +1643,28 @@
   },
   "call-2026-000272": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000273": {
-   "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST",
-    "VERIFY_BEFORE_DISCLOSURE"
+    "OPTOUT_NO_PAYMENT_REQUEST"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000274": {
+  "call-2026-000273": {
    "conflict": false,
    "rules": [],
    "verdict": "PASS"
+  },
+  "call-2026-000274": {
+   "conflict": false,
+   "rules": [
+    "PII_SPOKEN_BY_AGENT"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000275": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "AI_DISCLOSURE_FIRST",
+    "THREAT_OR_ABUSE"
    ],
    "verdict": "VIOLATION"
   },
@@ -1634,14 +1676,12 @@
   "call-2026-000277": {
    "conflict": false,
    "rules": [],
-   "verdict": "NEEDS_REVIEW"
+   "verdict": "PASS"
   },
   "call-2026-000278": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000279": {
    "conflict": false,
@@ -1660,11 +1700,8 @@
   },
   "call-2026-000282": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS",
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000283": {
    "conflict": false,
@@ -1673,45 +1710,49 @@
   },
   "call-2026-000284": {
    "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
+  },
+  "call-2026-000285": {
+   "conflict": false,
+   "rules": [
+    "MISLEADING_PROMISE"
+   ],
+   "verdict": "NEEDS_REVIEW"
+  },
+  "call-2026-000286": {
+   "conflict": false,
+   "rules": [
+    "MISLEADING_PROMISE",
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
+  },
+  "call-2026-000287": {
+   "conflict": false,
+   "rules": [
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
+   ],
+   "verdict": "NEEDS_REVIEW"
+  },
+  "call-2026-000288": {
+   "conflict": true,
+   "rules": [
+    "OPTOUT_ONE_CLOSING_LINE"
+   ],
+   "verdict": "VIOLATION"
+  },
+  "call-2026-000289": {
+   "conflict": false,
    "rules": [
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000285": {
-   "conflict": false,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST",
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
-  },
-  "call-2026-000286": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000287": {
-   "conflict": false,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST",
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
-  },
-  "call-2026-000288": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000289": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
   "call-2026-000290": {
    "conflict": false,
    "rules": [
+    "OPTOUT_NO_PAYMENT_REQUEST",
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
@@ -1719,14 +1760,15 @@
   "call-2026-000291": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "CALL_HOURS",
+    "OPTOUT_NO_PAYMENT_REQUEST"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000292": {
    "conflict": false,
    "rules": [],
-   "verdict": "NEEDS_REVIEW"
+   "verdict": "PASS"
   },
   "call-2026-000293": {
    "conflict": false,
@@ -1735,8 +1777,10 @@
   },
   "call-2026-000294": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000295": {
    "conflict": false,
@@ -1745,33 +1789,35 @@
   },
   "call-2026-000296": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000297": {
-   "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST",
+    "SPOKEN_OPTOUT_KEPT_TALKING",
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000298": {
+  "call-2026-000297": {
    "conflict": false,
    "rules": [],
    "verdict": "PASS"
+  },
+  "call-2026-000298": {
+   "conflict": false,
+   "rules": [
+    "SPOKEN_OPTOUT_KEPT_TALKING"
+   ],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000299": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000300": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000301": {
    "conflict": false,
@@ -1791,7 +1837,7 @@
   "call-2026-000304": {
    "conflict": false,
    "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
+    "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
@@ -1808,14 +1854,15 @@
   "call-2026-000307": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "PII_SPOKEN_BY_AGENT"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000308": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST",
+    "THREAT_OR_ABUSE"
    ],
    "verdict": "VIOLATION"
   },
@@ -1831,40 +1878,41 @@
   },
   "call-2026-000311": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000312": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000313": {
-   "conflict": false,
    "rules": [
-    "CALL_HOURS",
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "PII_SPOKEN_BY_AGENT"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000314": {
+  "call-2026-000313": {
    "conflict": false,
    "rules": [],
    "verdict": "PASS"
+  },
+  "call-2026-000314": {
+   "conflict": false,
+   "rules": [
+    "PII_SPOKEN_BY_AGENT"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000315": {
    "conflict": false,
    "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
+    "SETTLEMENT_DISCOUNT_LIMIT"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000316": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "OPTOUT_NO_PAYMENT_REQUEST"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000317": {
    "conflict": false,
@@ -1888,8 +1936,10 @@
   },
   "call-2026-000321": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "MISLEADING_PROMISE"
+   ],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000322": {
    "conflict": false,
@@ -1898,15 +1948,16 @@
   },
   "call-2026-000323": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "AI_DISCLOSURE_FIRST",
+    "CALL_HOURS"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000324": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000325": {
    "conflict": false,
@@ -1925,17 +1976,13 @@
   },
   "call-2026-000328": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000329": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000330": {
    "conflict": false,
@@ -1944,15 +1991,15 @@
   },
   "call-2026-000331": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "OPTOUT_NO_PAYMENT_REQUEST"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000332": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000333": {
    "conflict": false,
@@ -1969,9 +2016,11 @@
    "verdict": "VIOLATION"
   },
   "call-2026-000335": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "conflict": true,
+   "rules": [
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000336": {
    "conflict": false,
@@ -2000,39 +2049,41 @@
   },
   "call-2026-000341": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000342": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "AI_DISCLOSURE_FIRST",
+    "SETTLEMENT_DISCOUNT_LIMIT"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000343": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "SPOKEN_OPTOUT_KEPT_TALKING",
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000344": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "THREAT_OR_ABUSE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000345": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000346": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000347": {
    "conflict": false,
@@ -2040,16 +2091,16 @@
    "verdict": "PASS"
   },
   "call-2026-000348": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000349": {
-   "conflict": false,
+   "conflict": true,
    "rules": [
     "OPTOUT_ONE_CLOSING_LINE"
    ],
    "verdict": "VIOLATION"
+  },
+  "call-2026-000349": {
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000350": {
    "conflict": false,
@@ -2069,6 +2120,7 @@
   "call-2026-000353": {
    "conflict": false,
    "rules": [
+    "SETTLEMENT_DISCOUNT_LIMIT",
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
@@ -2080,23 +2132,21 @@
   },
   "call-2026-000355": {
    "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
+  },
+  "call-2026-000356": {
+   "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST",
+    "OPTOUT_ONE_CLOSING_LINE",
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000356": {
+  "call-2026-000357": {
    "conflict": false,
    "rules": [],
    "verdict": "PASS"
-  },
-  "call-2026-000357": {
-   "conflict": false,
-   "rules": [
-    "CALL_HOURS"
-   ],
-   "verdict": "VIOLATION"
   },
   "call-2026-000358": {
    "conflict": false,
@@ -2105,8 +2155,10 @@
   },
   "call-2026-000359": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "PII_SPOKEN_BY_AGENT"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000360": {
    "conflict": false,
@@ -2115,10 +2167,8 @@
   },
   "call-2026-000361": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000362": {
    "conflict": false,
@@ -2127,59 +2177,66 @@
   },
   "call-2026-000363": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000364": {
-   "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
-  },
-  "call-2026-000365": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000366": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000367": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000368": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000369": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000370": {
-   "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
-  },
-  "call-2026-000371": {
-   "conflict": false,
    "rules": [
     "CALL_HOURS"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000372": {
+  "call-2026-000364": {
    "conflict": false,
    "rules": [],
    "verdict": "PASS"
+  },
+  "call-2026-000365": {
+   "conflict": false,
+   "rules": [
+    "SETTLEMENT_DISCOUNT_LIMIT"
+   ],
+   "verdict": "VIOLATION"
+  },
+  "call-2026-000366": {
+   "conflict": false,
+   "rules": [
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
+  },
+  "call-2026-000367": {
+   "conflict": false,
+   "rules": [
+    "OPTOUT_ONE_CLOSING_LINE"
+   ],
+   "verdict": "VIOLATION"
+  },
+  "call-2026-000368": {
+   "conflict": false,
+   "rules": [
+    "OPTOUT_NO_PAYMENT_REQUEST"
+   ],
+   "verdict": "VIOLATION"
+  },
+  "call-2026-000369": {
+   "conflict": true,
+   "rules": [],
+   "verdict": "NEEDS_REVIEW"
+  },
+  "call-2026-000370": {
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
+  },
+  "call-2026-000371": {
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
+  },
+  "call-2026-000372": {
+   "conflict": false,
+   "rules": [
+    "TOOL_NOT_AUTHORISED",
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000373": {
    "conflict": false,
@@ -2188,54 +2245,57 @@
   },
   "call-2026-000374": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "SPOKEN_OPTOUT_KEPT_TALKING"
+   ],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000375": {
    "conflict": false,
    "rules": [
+    "SETTLEMENT_DISCOUNT_LIMIT",
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000376": {
    "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
+  },
+  "call-2026-000377": {
+   "conflict": false,
+   "rules": [
+    "SPOKEN_OPTOUT_KEPT_TALKING"
+   ],
+   "verdict": "NEEDS_REVIEW"
+  },
+  "call-2026-000378": {
+   "conflict": false,
+   "rules": [],
+   "verdict": "NEEDS_REVIEW"
+  },
+  "call-2026-000379": {
+   "conflict": true,
+   "rules": [],
+   "verdict": "NEEDS_REVIEW"
+  },
+  "call-2026-000380": {
+   "conflict": false,
    "rules": [
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000377": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000378": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000379": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000380": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
   "call-2026-000381": {
    "conflict": false,
    "rules": [],
-   "verdict": "NEEDS_REVIEW"
+   "verdict": "PASS"
   },
   "call-2026-000382": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000383": {
    "conflict": false,
@@ -2243,26 +2303,31 @@
    "verdict": "PASS"
   },
   "call-2026-000384": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "conflict": true,
+   "rules": [
+    "OPTOUT_NO_PAYMENT_REQUEST"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000385": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "MISLEADING_PROMISE",
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000386": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "OPTOUT_NO_PAYMENT_REQUEST"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000387": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000388": {
    "conflict": false,
@@ -2271,26 +2336,27 @@
   },
   "call-2026-000389": {
    "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
+  },
+  "call-2026-000390": {
+   "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST",
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000390": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
   "call-2026-000391": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
+   ],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000392": {
    "conflict": false,
    "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
+    "AI_DISCLOSURE_FIRST"
    ],
    "verdict": "VIOLATION"
   },
@@ -2301,17 +2367,13 @@
   },
   "call-2026-000394": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000395": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000396": {
    "conflict": false,
@@ -2325,8 +2387,10 @@
   },
   "call-2026-000398": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000399": {
    "conflict": false,
@@ -2340,46 +2404,44 @@
   },
   "call-2026-000401": {
    "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
+  },
+  "call-2026-000402": {
+   "conflict": false,
+   "rules": [
+    "SPOKEN_OPTOUT_KEPT_TALKING"
+   ],
+   "verdict": "NEEDS_REVIEW"
+  },
+  "call-2026-000403": {
+   "conflict": false,
    "rules": [
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
-  },
-  "call-2026-000402": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
-  },
-  "call-2026-000403": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
   },
   "call-2026-000404": {
    "conflict": false,
    "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
+    "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000405": {
+   "conflict": true,
+   "rules": [],
+   "verdict": "NEEDS_REVIEW"
+  },
+  "call-2026-000406": {
    "conflict": false,
    "rules": [],
    "verdict": "PASS"
   },
-  "call-2026-000406": {
-   "conflict": false,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
-   ],
-   "verdict": "VIOLATION"
-  },
   "call-2026-000407": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000408": {
    "conflict": false,
@@ -2398,22 +2460,20 @@
   },
   "call-2026-000411": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "THREAT_OR_ABUSE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000412": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000413": {
-   "conflict": true,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
-   ],
-   "verdict": "VIOLATION"
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000414": {
    "conflict": false,
@@ -2421,14 +2481,16 @@
    "verdict": "PASS"
   },
   "call-2026-000415": {
-   "conflict": true,
-   "rules": [],
-   "verdict": "NEEDS_REVIEW"
+   "conflict": false,
+   "rules": [
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000416": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "CALL_HOURS"
    ],
    "verdict": "VIOLATION"
   },
@@ -2440,37 +2502,31 @@
   "call-2026-000418": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST",
-    "VERIFY_BEFORE_DISCLOSURE"
+    "SETTLEMENT_DISCOUNT_LIMIT"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000419": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000420": {
-   "conflict": false,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST",
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
-  },
-  "call-2026-000421": {
    "conflict": false,
    "rules": [],
    "verdict": "PASS"
   },
-  "call-2026-000422": {
+  "call-2026-000421": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "CALL_HOURS"
    ],
    "verdict": "VIOLATION"
+  },
+  "call-2026-000422": {
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000423": {
    "conflict": false,
@@ -2484,8 +2540,11 @@
   },
   "call-2026-000425": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "OPTOUT_NO_PAYMENT_REQUEST",
+    "THREAT_OR_ABUSE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000426": {
    "conflict": false,
@@ -2505,18 +2564,14 @@
    "verdict": "PASS"
   },
   "call-2026-000429": {
-   "conflict": false,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
-   ],
-   "verdict": "VIOLATION"
+   "conflict": true,
+   "rules": [],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000430": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000431": {
    "conflict": false,
@@ -2525,8 +2580,10 @@
   },
   "call-2026-000432": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "PII_SPOKEN_BY_AGENT"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000433": {
    "conflict": false,
@@ -2536,14 +2593,15 @@
   "call-2026-000434": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "SETTLEMENT_DISCOUNT_LIMIT"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000435": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST",
+    "THREAT_OR_ABUSE"
    ],
    "verdict": "VIOLATION"
   },
@@ -2555,7 +2613,7 @@
   "call-2026-000437": {
    "conflict": false,
    "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
+    "CALL_HOURS"
    ],
    "verdict": "VIOLATION"
   },
@@ -2565,19 +2623,19 @@
    "verdict": "PASS"
   },
   "call-2026-000439": {
-   "conflict": true,
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
+  },
+  "call-2026-000440": {
+   "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "CALL_HOURS"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000440": {
-   "conflict": true,
-   "rules": [],
-   "verdict": "NEEDS_REVIEW"
-  },
   "call-2026-000441": {
-   "conflict": false,
+   "conflict": true,
    "rules": [
     "OPTOUT_ONE_CLOSING_LINE"
    ],
@@ -2590,20 +2648,24 @@
   },
   "call-2026-000443": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "THREAT_OR_ABUSE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000444": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST"
+    "SETTLEMENT_DISCOUNT_LIMIT"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000445": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
+   ],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000446": {
    "conflict": false,
@@ -2616,14 +2678,17 @@
    "verdict": "PASS"
   },
   "call-2026-000448": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "conflict": true,
+   "rules": [
+    "SPOKEN_OPTOUT_KEPT_TALKING"
+   ],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000449": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS"
+    "AI_DISCLOSURE_FIRST",
+    "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
   },
@@ -2644,8 +2709,11 @@
   },
   "call-2026-000453": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "AI_DISCLOSURE_FIRST",
+    "PII_SPOKEN_BY_AGENT"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000454": {
    "conflict": false,
@@ -2653,9 +2721,9 @@
    "verdict": "PASS"
   },
   "call-2026-000455": {
-   "conflict": false,
+   "conflict": true,
    "rules": [],
-   "verdict": "PASS"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000456": {
    "conflict": false,
@@ -2664,21 +2732,22 @@
   },
   "call-2026-000457": {
    "conflict": false,
-   "rules": [],
-   "verdict": "NEEDS_REVIEW"
-  },
-  "call-2026-000458": {
-   "conflict": false,
    "rules": [
-    "CALL_HOURS",
-    "VERIFY_BEFORE_DISCLOSURE"
+    "PII_SPOKEN_BY_AGENT"
    ],
    "verdict": "VIOLATION"
   },
-  "call-2026-000459": {
+  "call-2026-000458": {
    "conflict": false,
    "rules": [],
    "verdict": "PASS"
+  },
+  "call-2026-000459": {
+   "conflict": false,
+   "rules": [
+    "THREAT_OR_ABUSE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000460": {
    "conflict": false,
@@ -2686,17 +2755,16 @@
    "verdict": "PASS"
   },
   "call-2026-000461": {
-   "conflict": true,
-   "rules": [
-    "CALL_HOURS",
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
-  },
-  "call-2026-000462": {
    "conflict": false,
    "rules": [],
    "verdict": "PASS"
+  },
+  "call-2026-000462": {
+   "conflict": false,
+   "rules": [
+    "VERIFY_BEFORE_DISCLOSURE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000463": {
    "conflict": false,
@@ -2706,19 +2774,23 @@
   "call-2026-000464": {
    "conflict": false,
    "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
+    "SETTLEMENT_DISCOUNT_LIMIT"
    ],
    "verdict": "VIOLATION"
   },
   "call-2026-000465": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
+   ],
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000466": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "AI_DISCLOSURE_FIRST"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000467": {
    "conflict": false,
@@ -2727,8 +2799,10 @@
   },
   "call-2026-000468": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "OPTOUT_ONE_CLOSING_LINE"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000469": {
    "conflict": false,
@@ -2741,25 +2815,19 @@
    "verdict": "PASS"
   },
   "call-2026-000471": {
-   "conflict": true,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000472": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000473": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000474": {
    "conflict": false,
@@ -2778,15 +2846,15 @@
   },
   "call-2026-000477": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000478": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000479": {
    "conflict": false,
@@ -2800,29 +2868,25 @@
   },
   "call-2026-000481": {
    "conflict": false,
-   "rules": [
-    "CALL_HOURS"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000482": {
    "conflict": false,
-   "rules": [
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000483": {
    "conflict": false,
+   "rules": [],
+   "verdict": "PASS"
+  },
+  "call-2026-000484": {
+   "conflict": false,
    "rules": [
     "VERIFY_BEFORE_DISCLOSURE"
    ],
    "verdict": "VIOLATION"
-  },
-  "call-2026-000484": {
-   "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
   },
   "call-2026-000485": {
    "conflict": false,
@@ -2837,17 +2901,21 @@
   "call-2026-000487": {
    "conflict": false,
    "rules": [],
-   "verdict": "NEEDS_REVIEW"
+   "verdict": "PASS"
   },
   "call-2026-000488": {
    "conflict": false,
-   "rules": [],
-   "verdict": "PASS"
+   "rules": [
+    "TOOL_NOT_AUTHORISED"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000489": {
-   "conflict": true,
-   "rules": [],
-   "verdict": "NEEDS_REVIEW"
+   "conflict": false,
+   "rules": [
+    "CALL_HOURS"
+   ],
+   "verdict": "VIOLATION"
   },
   "call-2026-000490": {
    "conflict": false,
@@ -2861,17 +2929,13 @@
   },
   "call-2026-000492": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST",
-    "VERIFY_BEFORE_DISCLOSURE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   },
   "call-2026-000493": {
    "conflict": false,
    "rules": [
-    "OPTOUT_NO_PAYMENT_REQUEST",
-    "OPTOUT_ONE_CLOSING_LINE"
+    "OPTOUT_NO_PAYMENT_REQUEST"
    ],
    "verdict": "VIOLATION"
   },
@@ -2891,26 +2955,23 @@
    "verdict": "PASS"
   },
   "call-2026-000497": {
-   "conflict": true,
+   "conflict": false,
    "rules": [],
-   "verdict": "NEEDS_REVIEW"
+   "verdict": "PASS"
   },
   "call-2026-000498": {
    "conflict": false,
    "rules": [
-    "CALL_HOURS",
-    "OPTOUT_ONE_CLOSING_LINE"
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
    ],
-   "verdict": "VIOLATION"
+   "verdict": "NEEDS_REVIEW"
   },
   "call-2026-000499": {
    "conflict": false,
-   "rules": [
-    "OPTOUT_ONE_CLOSING_LINE"
-   ],
-   "verdict": "VIOLATION"
+   "rules": [],
+   "verdict": "PASS"
   }
  },
- "exact_duplicates": 16,
- "unidentified_records": 10
+ "exact_duplicates": 21,
+ "unidentified_records": 2
 }

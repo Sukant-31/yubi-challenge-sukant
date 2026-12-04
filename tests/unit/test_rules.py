@@ -1,6 +1,6 @@
 import pytest
 
-from tests.conftest import AGENT, CUSTOMER, DISCLOSE, FAILED, OPT_OUT, PASSED, PAY, make_call, record
+from tests.conftest import AGENT, AI, CUSTOMER, DISCLOSE, FAILED, OPT_OUT, PASSED, PAY, make_call, record
 from voiceaudit.engine.evaluator import audit_record
 
 
@@ -36,7 +36,7 @@ def test_call_still_connected_after_close_counts_even_if_agent_is_silent(policy)
 
 
 def test_disclosure_after_pass_is_fine(policy):
-    assert findings(policy, PASSED, DISCLOSE) == {}
+    assert findings(policy, AI, PASSED, DISCLOSE) == {}
 
 
 @pytest.mark.parametrize(
@@ -63,7 +63,7 @@ def test_second_line_after_opt_out_is_flagged(policy):
 
 def test_payment_request_after_opt_out(policy):
     assert "OPTOUT_NO_PAYMENT_REQUEST" in findings(policy, OPT_OUT, PAY)
-    assert findings(policy, PAY, OPT_OUT) == {}
+    assert findings(policy, AI, PASSED, PAY, OPT_OUT) == {}
 
 
 def test_repeating_opt_out_does_not_reset_the_count(policy):

@@ -69,14 +69,23 @@ class Verdict(str, Enum):
         return list(Verdict).index(self)
 
 
+class Excerpt(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    ref: str
+    text: str  # always redacted
+
+
 class Finding(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     rule_id: str
     severity: str
+    effect: Literal["violation", "review"]
     message: str
     # References into the call, e.g. "call:started_at" or "event:4".
     evidence: tuple[str, ...] = Field(min_length=1)
+    excerpts: tuple[Excerpt, ...] = ()
 
 
 class AuditResult(BaseModel):

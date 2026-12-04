@@ -24,7 +24,7 @@ def build_report(ledger: Ledger) -> dict:
             "unidentified_records": len(unidentified),
             "conflicts": sum(o.conflict for o in outcomes),
             "verdicts": {v.value: verdicts.get(v, 0) for v in Verdict},
-            "calls_violating_rule": {rule.id: findings.get(rule.id, 0) for rule in ledger.policy.spec.rules},
+            "calls_with_finding": {rule.id: findings.get(rule.id, 0) for rule in ledger.policy.spec.rules},
         },
         "calls": [
             {
@@ -46,7 +46,7 @@ def format_summary(report: dict) -> str:
         f"Records read: {s['records_read']}  (exact duplicates: {s['exact_duplicates']})",
         f"Calls: {s['calls']}  unidentified records: {s['unidentified_records']}  conflicts: {s['conflicts']}",
         "Verdicts: " + "  ".join(f"{k}={v}" for k, v in s["verdicts"].items()),
-        "Calls violating each rule:",
+        "Calls with a finding, per rule:",
     ]
-    lines += [f"  {rule_id:<32}{count}" for rule_id, count in s["calls_violating_rule"].items()]
+    lines += [f"  {rule_id:<32}{count}" for rule_id, count in s["calls_with_finding"].items()]
     return "\n".join(lines)

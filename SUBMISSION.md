@@ -4,7 +4,7 @@
 **GitHub Repository Link:** TODO
 **Target Commit Hash:** TODO
 
-> DRAFT at milestone M1. Limit: 800 words.
+> DRAFT at milestone M2. Limit: 800 words.
 
 ## 1. Problem Definition
 Voice agents handling about 100,000 calls a day need continuous, repeatable
@@ -32,7 +32,14 @@ TODO
 ## 8. AI Assistance Audit Log
 **Tools:** Claude Sonnet 5.5 through Claude Code.
 
-**Flawed AI output:** the calling-hours rule checked only agent events, so a call
-that stayed connected past 19:00 with the agent silent was reported PASS. A
-randomised comparison against a seeded generator failed on one of 20 seeds. The
-rule now checks every event, and a direct test covers the case. See `NOTES.md`.
+**Flawed AI output, found and fixed:**
+- The calling-hours rule checked only agent events, so a call connected past
+  19:00 with the agent silent passed. A comparison against a seeded generator
+  failed on one of 20 seeds. The rule now checks every event.
+- The parser rejected `NaN` but accepted `1e999`, which becomes infinity;
+  `-1e999` passed. A direct probe showed it. Non-finite floats are now rejected.
+- Error reasons were meant not to echo input, yet an unknown event kind was
+  copied into the report, card number included. All input-derived text in
+  reasons is now redacted.
+
+See `NOTES.md`.

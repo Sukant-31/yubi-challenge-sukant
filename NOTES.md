@@ -36,3 +36,28 @@ AI tool: Claude Sonnet 5.5 through Claude Code.
   new `mktemp` directory so nothing had to be deleted.
 - **Lesson:** Do not bundle unrelated steps, and do not delete when a fresh
   directory works.
+
+## 4. `-1e999` slipped past the non-finite number check (M1 bug, found in M2)
+- **Mistake:** The AI rejected `NaN` and `Infinity` through `parse_constant` but
+  missed that a literal like `-1e999` is an ordinary float that becomes
+  `-inf`. The call was reported PASS. A limit rule could be fooled by it.
+- **How found:** Re-reading the parser before writing the numeric limit rule,
+  then running a probe that printed `PASS {'x': -inf}`.
+- **Fix:** A `parse_float` hook rejects any non-finite result. Two tests.
+
+## 5. Identifiers echoed into the report (M1 bug, found in M2)
+- **Mistake:** A comment and a test said error text does not echo input values,
+  but the AI only tested one field. Unknown event kinds were copied verbatim; a
+  card number used as `kind` appeared in the report.
+- **How found:** The same probe script, while preparing redaction.
+- **Fix:** Input-derived parts of review reasons (event kinds, field and
+  attribute names) are redacted. Tests for all three routes.
+- **Lesson:** Test a "never leaks" claim through every route, not one.
+
+## 6. Three wrong test expectations (M2)
+- **Mistake:** In the first M2 run, 3 tests failed (160 passed). One spoken card
+  number had 15 digits, one "spaced letters" input lacked a space between two
+  letters, and one expected two spaced letters to be joined although the code
+  requires three.
+- **How found:** Test run, then checking each input against the intended rule.
+- **Fix:** Corrected the inputs. The three-letter minimum is listed as a limit.

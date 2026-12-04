@@ -2,10 +2,12 @@
 
 import hashlib
 import json
+import math
 from dataclasses import dataclass
 
 from pydantic import ValidationError
 
+from voiceaudit.detectors.redact import redact
 from voiceaudit.domain.models import MAX_ID_LENGTH, Call
 
 MAX_RECORD_BYTES = 1_000_000
@@ -40,8 +42,16 @@ def parse_record(raw: bytes) -> Record:
         constants.add(name)
         return None
 
+    def float_hook(literal):
+        value = float(literal)
+        if math.isfinite(value):
+            return value
+        return constant_hook(literal)  # e.g. 1e999 silently becomes infinity
+
     try:
-        data = json.loads(raw.decode("utf-8"), object_pairs_hook=pairs_hook, parse_constant=constant_hook)
+        data = json.loads(
+            raw.decode("utf-8"), object_pairs_hook=pairs_hook, parse_constant=constant_hook, parse_float=float_hook
+        )
         # Canonical form: key order and whitespace do not make content "different".
         canonical = json.dumps(data, sort_keys=True, separators=(",", ":")).encode("ascii")
     except (UnicodeDecodeError, ValueError, RecursionError) as exc:
@@ -53,7 +63,7 @@ def parse_record(raw: bytes) -> Record:
     if duplicate_keys:
         problems.append("duplicate JSON keys")
     if constants:
-        problems.append("non-standard JSON numbers (NaN or Infinity)")
+        problems.append("non-finite numbers (NaN, Infinity or overflow)")
     if problems:
         # The canonical form lost information, so hash the original bytes.
         return Record(call_id, sha256_hex(raw), None, tuple(problems))
@@ -80,10 +90,12 @@ def _describe(exc: Exception) -> tuple[str, ...]:
     if not isinstance(exc, ValidationError):
         return (f"invalid record: {type(exc).__name__}",)
     errors = exc.errors(include_input=False, include_url=False, include_context=False)
-    return tuple(
-        f"invalid record: {'.'.join(str(part) for part in e['loc']) or 'call'}: {e['msg']}"
-        for e in errors[:10]
-    )
+    return tuple(f"invalid record: {_location(e['loc'])}: {e['msg']}" for e in errors[:10])
+
+
+def _location(parts) -> str:
+    # Field names can come from the input (unknown fields, attribute keys).
+    return ".".join(str(p) if isinstance(p, int) else redact(p, limit=40) for p in parts) or "call"
 
 
 def read_records(stream, max_bytes: int = MAX_RECORD_BYTES):
