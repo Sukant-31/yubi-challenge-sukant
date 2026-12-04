@@ -61,3 +61,15 @@ AI tool: Claude Sonnet 5.5 through Claude Code.
   requires three.
 - **How found:** Test run, then checking each input against the intended rule.
 - **Fix:** Corrected the inputs. The three-letter minimum is listed as a limit.
+
+## 7. Pinned versions that did not work together (M3)
+- **Mistake:** The AI added `fastapi` unversioned and locked whatever the
+  resolver chose: FastAPI 0.165.1 with opentelemetry-api 1.46.0. Both satisfied
+  the declared ranges, and the image built, but every HTTP request raised
+  `TypeError: get_logger() takes 1 positional argument but 3 ... were given`.
+- **How found:** First M3 test run: 8 failed, 171 passed. Read the traceback and
+  compared the called signature with the installed one.
+- **Fix:** Queried PyPI for the newest FastAPI without the OpenTelemetry
+  dependency and pinned `fastapi==0.141.1`; the lockfiles were regenerated.
+- **Lesson:** A hash-locked build is reproducible, not necessarily working. Only
+  a test that sends a real request showed this.

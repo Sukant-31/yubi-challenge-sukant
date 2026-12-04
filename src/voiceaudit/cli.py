@@ -1,4 +1,4 @@
-"""Command line: `audit` a JSONL file, or `generate` synthetic calls."""
+"""Command line: offline `audit`, synthetic `generate`, and the service commands."""
 
 import argparse
 import json
@@ -42,6 +42,46 @@ def run_generate(args) -> int:
     return 0
 
 
+# Service commands import their libraries lazily: the offline audit needs none of them.
+def run_serve(args) -> int:
+    import uvicorn
+
+    from voiceaudit.api.app import create_app
+    from voiceaudit.pipeline.config import from_env
+
+    uvicorn.run(create_app(from_env()), host=args.host, port=args.port, access_log=False)
+    return 0
+
+
+def run_worker(args) -> int:
+    from voiceaudit.pipeline.config import from_env
+    from voiceaudit.pipeline.worker import main as worker_main
+
+    worker_main(from_env())
+    return 0
+
+
+def run_submit(args) -> int:
+    from voiceaudit.pipeline.client import submit
+
+    stream = sys.stdin.buffer if args.input == "-" else open(args.input, "rb")
+    try:
+        with stream:
+            report, timings = submit(stream, args.url, args.timeout)
+    except (OSError, ValueError) as exc:  # TimeoutError and HTTP errors are OSErrors
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    json.dump(report, sys.stdout, indent=2)
+    sys.stdout.write("\n")
+    print(format_summary(report), file=sys.stderr)
+    print(
+        f"Sent {timings['records']} records: accepted in {timings['ingest_s']:.2f}s, "
+        f"all audited after {timings['total_s']:.2f}s",
+        file=sys.stderr,
+    )
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="voiceaudit", description=__doc__)
     commands = parser.add_subparsers(required=True)
@@ -56,6 +96,19 @@ def main(argv=None) -> int:
     gen.add_argument("--seed", type=int, default=1)
     gen.add_argument("--labels", action="store_true", help="print expected outcomes instead of calls")
     gen.set_defaults(handler=run_generate)
+
+    serve = commands.add_parser("serve", help="run the HTTP API")
+    serve.add_argument("--host", default="0.0.0.0")
+    serve.add_argument("--port", type=int, default=8000)
+    serve.set_defaults(handler=run_serve)
+
+    commands.add_parser("worker", help="run one audit worker").set_defaults(handler=run_worker)
+
+    send = commands.add_parser("submit", help="send a JSONL file to the API and wait for the report")
+    send.add_argument("--input", required=True, help="path, or - for standard input")
+    send.add_argument("--url", default="http://127.0.0.1:8000")
+    send.add_argument("--timeout", type=float, default=120)
+    send.set_defaults(handler=run_submit)
 
     args = parser.parse_args(argv)
     return args.handler(args)

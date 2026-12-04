@@ -32,14 +32,20 @@ class Ledger:
 
     def add(self, record: Record) -> None:
         self.records_read += 1
-        if record.call_id is None:
-            bucket = self._unidentified
-        else:
-            bucket = self._calls.setdefault(record.call_id, {})
+        bucket = self._bucket(record.call_id)
         if record.content_hash in bucket:
             self.exact_duplicates += 1
             return
         bucket[record.content_hash] = audit_record(record, self.policy)
+
+    def restore(self, call_id: str | None, result: AuditResult, duplicates: int) -> None:
+        """Load one already-audited distinct version, received `1 + duplicates` times."""
+        self.records_read += 1 + duplicates
+        self.exact_duplicates += duplicates
+        self._bucket(call_id)[result.content_hash] = result
+
+    def _bucket(self, call_id: str | None) -> dict[str, AuditResult]:
+        return self._unidentified if call_id is None else self._calls.setdefault(call_id, {})
 
     def outcomes(self) -> list[CallOutcome]:
         outcomes = []

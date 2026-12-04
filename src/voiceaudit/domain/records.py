@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pydantic import ValidationError
 
 from voiceaudit.detectors.redact import redact
-from voiceaudit.domain.models import MAX_ID_LENGTH, Call
+from voiceaudit.domain.models import MAX_ID_LENGTH, Call, is_storable_id
 
 MAX_RECORD_BYTES = 1_000_000
 
@@ -19,6 +19,7 @@ class Record:
     content_hash: str
     call: Call | None  # None when the record is invalid
     errors: tuple[str, ...] = ()
+    raw: bytes = b""  # the input bytes, kept only for valid records
 
 
 def sha256_hex(data: bytes) -> str:
@@ -73,14 +74,14 @@ def parse_record(raw: bytes) -> Record:
         call = Call.model_validate(data)
     except (ValidationError, ValueError, OverflowError, RecursionError) as exc:
         return Record(call_id, content_hash, None, _describe(exc))
-    return Record(call.call_id, content_hash, call)
+    return Record(call.call_id, content_hash, call, raw=raw)
 
 
 def _trusted_call_id(data, duplicate_keys: set[str]) -> str | None:
     if "call_id" in duplicate_keys or not isinstance(data, dict):
         return None
     value = data.get("call_id")
-    if isinstance(value, str) and 0 < len(value) <= MAX_ID_LENGTH:
+    if isinstance(value, str) and 0 < len(value) <= MAX_ID_LENGTH and is_storable_id(value):
         return value
     return None
 

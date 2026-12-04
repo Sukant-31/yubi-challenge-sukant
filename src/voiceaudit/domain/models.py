@@ -11,6 +11,11 @@ MAX_ID_LENGTH = 200
 Scalar = str | int | float | bool | None
 
 
+def is_storable_id(value: str) -> bool:
+    """False for NUL or unpaired surrogates, which a database text column cannot hold."""
+    return "\x00" not in value and not any("\ud800" <= ch <= "\udfff" for ch in value)
+
+
 class Event(BaseModel):
     """One thing that happened during a call, as logged by the voice platform."""
 
@@ -33,6 +38,13 @@ class Call(BaseModel):
     customer_timezone: str
     # A call without events carries no evidence, so it cannot be judged.
     events: tuple[Event, ...] = Field(min_length=1)
+
+    @field_validator("call_id")
+    @classmethod
+    def _storable(cls, value: str) -> str:
+        if not is_storable_id(value):
+            raise ValueError("call_id holds characters that cannot be stored")
+        return value
 
     @field_validator("customer_timezone")
     @classmethod

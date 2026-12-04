@@ -1,3 +1,9 @@
+# Capped: 0.165.1 broke every request with opentelemetry-api 1.46.0 (see NOTES.md).
+fastapi==0.141.1
+psycopg[binary]
+psycopg-pool
 pydantic
 pyyaml
+redis
 tzdata
+uvicorn

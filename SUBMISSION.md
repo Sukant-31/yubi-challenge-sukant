@@ -4,7 +4,7 @@
 **GitHub Repository Link:** TODO
 **Target Commit Hash:** TODO
 
-> DRAFT at milestone M2. Limit: 800 words.
+> DRAFT at milestone M3. Limit: 800 words.
 
 ## 1. Problem Definition
 Voice agents handling about 100,000 calls a day need continuous, repeatable
@@ -41,5 +41,8 @@ TODO
 - Error reasons were meant not to echo input, yet an unknown event kind was
   copied into the report, card number included. All input-derived text in
   reasons is now redacted.
+- The AI's dependency list resolved to a FastAPI release that failed on every
+  request with its logging dependency. 8 tests failed; the stack trace showed a
+  signature mismatch. FastAPI is now pinned to 0.141.1.
 
 See `NOTES.md`.

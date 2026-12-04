@@ -1,39 +1,61 @@
 # AI Voice Agent Safety & Invariant Verification
 
-Yubi Engineering Campus Challenge, Problem 4. Status: milestone M2.
+Yubi Engineering Campus Challenge, Problem 4. Status: milestone M3.
 
 Audits logs of a loan-collections voice agent against a versioned safety policy.
 Input is structured call events with transcripts. Audio is not processed.
 
 ## Run
 
-Needs Docker and GNU Make. One command builds the image and audits the sample:
+Needs Docker with Compose v2 and GNU Make. One command:
 
 ```
 make run
 ```
 
-The summary prints to the terminal; the full report is written to `out/report.json`.
+It builds the image, starts PostgreSQL, Redis, the API and two workers, sends
+`data/sample.jsonl` through them, prints a summary and writes `out/report.json`.
+It starts fresh each time: it deletes this project's own database volume from
+earlier runs. The stack stays up until `make down`.
 
 ```
-make run DATA=path/to/calls.jsonl    # audit your own file
-make test                            # run the test suite in a container
-make time-cold                       # time a no-cache build + run
+make run DATA=path/to/calls.jsonl      # fresh stack, your own file
+make submit DATA=more.jsonl            # add data to the running stack
+make audit DATA=path/to/calls.jsonl    # offline: one container, no network
+make test                              # all tests, with real PostgreSQL and Redis
+./bench/chaos.sh                       # kill all workers mid-run, then verify
+make time-cold                         # time a no-cache build + run
+API_PORT=8080 make run                 # if port 8000 is taken
+WORKERS=4 make run                     # more workers
 ```
 
-The container runs with `--network none`. No API key or external service is used.
+No API key or external service is used at run time.
 
-Measured at M1: no-cache build plus sample run from a fresh clone took **7.3 s**
-(i7-13700H laptop, base image already downloaded). A machine without the base
-image must also pull it (about 43 MB compressed for linux/amd64).
+| Endpoint | Purpose |
+|---|---|
+| `POST /calls` | body: one JSON call per line; `202` once stored durably |
+| `GET /calls/{call_id}` | verdict, or `pending` |
+| `GET /report` | full report plus anything still pending |
+| `GET /pending`, `GET /health`, `GET /docs` | status and API docs |
 
 ## Execution flow
 
 ```
-JSONL line -> parse_record -> audit_record (policy rules) -> Ledger -> report
-              never raises     PASS / NEEDS_REVIEW /          dedupe and
-                               VIOLATION                      conflicts
+POST /calls -> parse -> PostgreSQL (accept) -> Redis Stream (record id only)
+                                                      |
+                 report <- PostgreSQL <- workers: claim, audit, store once, ack
 ```
+
+- **PostgreSQL is the source of truth.** One row per
+  `(call_id, content_hash, policy_version)`.
+- **Delivery is at-least-once, storage is exactly-once.** A verdict is written
+  only if the row has none; the message is acknowledged afterwards.
+- **Crashes:** an attempt is counted before auditing. Unacknowledged messages are
+  taken over after 10 s. After 3 attempts that never finish, the record is stored
+  as `NEEDS_REVIEW`. An audit is cut off after 5 s.
+- **Lost messages** (API died before queueing, Redis lost data) are re-queued
+  from the database.
+- The offline `make audit` uses the same engine without the services.
 
 ## Input: one JSON object per line
 
@@ -98,6 +120,11 @@ Rule types: `time_window`, `must_precede`, `never_after`, `forbid`,
 - Excerpts and error reasons in the report contain no numbers; card, Aadhaar,
   PAN and email text is masked.
 - Every input line is accounted for. Empty input is an error (exit code 2).
+- Through the service: no accepted call is lost and none is stored twice when
+  batches are posted concurrently, messages are redelivered, workers are killed,
+  or the queue is unreachable or wiped. An unfinished call is never shown as passed.
+- Raw input is deleted from the row as soon as its verdict is stored, and is
+  never stored for invalid records.
 
 ## Current limits
 
@@ -115,7 +142,15 @@ Rule types: `time_window`, `must_precede`, `never_after`, `forbid`,
 - Long numeric references can pass a card or Aadhaar checksum by chance.
 - Structured rules trust the platform to log events truthfully.
 - Opt-out is applied within one call only.
-- In-memory, single process. No API, queue or database yet.
+- No authentication or TLS. The API is published on 127.0.0.1 only and the
+  database password in `docker-compose.yml` is for this local demo.
+- Raw call content sits in PostgreSQL until audited (and may remain in its
+  disk files until space is reused).
+- `GET /report` loads every result into memory.
+- If Redis loses messages while the queue stays busy, they are re-queued only
+  once it drains.
+- A record being processed during three separate worker kills ends as
+  `NEEDS_REVIEW` even if it was not the cause.
 - Synthetic data comes from our own generator, whose phrasing the same author
   wrote. Agreement with its labels shows consistency, **not accuracy**.
 
@@ -128,7 +163,10 @@ src/voiceaudit/
   domain/             models and input parsing
   detectors/          text clean-up, identifiers, redaction
   engine/             policy loading, rule types, evaluator, ledger
+  pipeline/           database store, queue, worker, submit client
+  api/                HTTP endpoints
   synth/              seeded call generator
   report.py, cli.py
 tests/                unit, edge, invariants (incl. property-based), integration
+bench/                kill-the-workers check
 ```

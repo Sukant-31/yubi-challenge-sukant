@@ -1,0 +1,67 @@
+# Images are pinned by digest. The database password only protects a local,
+# unpublished demo database; set POSTGRES_PASSWORD for anything else.
+x-app: &app
+  image: voiceaudit
+  environment: &app-env
+    DATABASE_URL: postgresql://voiceaudit:${POSTGRES_PASSWORD:-local-demo-only}@postgres:5432/voiceaudit
+    REDIS_URL: redis://redis:6379/0
+
+services:
+  postgres:
+    image: postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
+    environment:
+      POSTGRES_USER: voiceaudit
+      POSTGRES_DB: voiceaudit
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-demo-only}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      # -h forces TCP: the temporary server used during first start listens on a socket only.
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, voiceaudit]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  redis:
+    image: redis:7-alpine@sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf
+    command: [redis-server, --appendonly, "yes"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  api:
+    <<: *app
+    build: {context: ., target: runtime}
+    command: [serve]
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    depends_on: &deps
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 1s
+      timeout: 4s
+      retries: 60
+
+  worker:
+    <<: *app
+    command: [worker]
+    depends_on: *deps
+    restart: unless-stopped
+    deploy:
+      replicas: ${WORKERS:-2}
+
+  test:
+    profiles: [test]
+    image: voiceaudit-test
+    build: {context: ., target: test}
+    environment:
+      <<: *app-env
+      REQUIRE_SERVICES: "1"  # fail, never skip, if the services are missing
+    depends_on: *deps
+
+volumes:
+  pgdata:
+  redisdata:
