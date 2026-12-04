@@ -21,6 +21,7 @@ CMD ["python", "-m", "pytest", "-p", "no:cacheprovider"]
 
 FROM base AS runtime
 COPY src ./src
+COPY policies ./policies
 RUN useradd --system --no-create-home auditor
 USER auditor
 ENTRYPOINT ["python", "-m", "voiceaudit"]
