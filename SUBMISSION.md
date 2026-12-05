@@ -2,7 +2,7 @@
 **Candidate Name:** Sukant G  
 **Institution & Roll Identifier:** Vellore Institute of Technology, Vellore | 23BCT0184  
 **GitHub Repository Link:** https://github.com/Sukant-31/yubi-challenge-sukant  
-**Target Commit Hash:** TODO(sha)
+**Target Commit Hash:** 185702d655b7127dd38416be8e17ad3e84f15da8
 
 ## 1. Problem Definition
 Audit 100,000 daily voice-agent calls for policy breaches without losing,
