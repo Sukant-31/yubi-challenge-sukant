@@ -68,7 +68,7 @@ active. **Data:** synthetic, seed 100, about 1.4 kB per record.
 - Steady, 2 workers, 60–90 s: p99 17 ms at 30/s, 273 ms at 200/s; over capacity
   at 400/s.
 - All workers killed with 9,347 pending: report matched offline audit.
-- Fresh clone, no-cache build plus `make run`: BUILD_TIME s (limit 180; base
+- Fresh clone, no-cache build plus `make run`: 33.0 s (limit 180; base
   images already downloaded).
 
 **AI-generated test set** (50 lines, 10 per label, scored once, no tuning),

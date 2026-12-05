@@ -33,7 +33,7 @@ WORKERS=4 make run                     # more workers
 No API key or external service is used at run time.
 
 Measured at M6: no-cache build plus `make run` from a fresh clone took
-**BUILD_TIME s** (i7-13700H laptop, base images already downloaded). A machine
+**33.0 s** (i7-13700H laptop, base images already downloaded). A machine
 without them must also pull about 176 MB compressed (PostgreSQL 116, Python 43,
 Redis 16; linux/amd64). That download was not timed.
 
