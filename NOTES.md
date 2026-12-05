@@ -120,3 +120,14 @@ AI tool: Claude Sonnet 5.5 through Claude Code.
 - **Fix:** `seq` is limited to 0-999999; two tests; claim reworded.
 - **Lesson:** Check a privacy claim against the code that writes messages, not
   against sample output.
+
+## 13. Browser check failed after all its checks passed (dashboard)
+- **Mistake:** the check script stopped only Chrome's main process and then
+  deleted its profile folder, while child processes were still writing to it.
+  The folder was also in the system temp directory, outside the project.
+- **How found:** the first run passed; in a fresh clone all six checks printed
+  `ok` and the command still exited with `ENOTEMPTY`.
+- **Fix:** kill Chrome's whole process group, retry the delete, keep the profile
+  under `out/`. Five runs in a row then exited 0.
+- **Lesson:** one successful run does not show a script is reliable; check the
+  exit code, not only the printed lines.

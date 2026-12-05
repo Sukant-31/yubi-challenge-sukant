@@ -1,8 +1,7 @@
 // Drives the dashboard in a real headless Chrome against a running, EMPTY stack.
 // Needs Node 22+ and Chrome on the host; no packages. Run: make check-dashboard
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import assert from "node:assert/strict";
 
@@ -44,11 +43,13 @@ await until("audits to finish", async () => (await (await fetch(`${base}/pending
 const report = await (await fetch(`${base}/report`)).json();
 
 // --- browser
-const profile = mkdtempSync(join(tmpdir(), "dashboard-check-"));
+// Chrome's throwaway profile stays inside the project (out/ is not committed).
+mkdirSync("out", { recursive: true });
+const profile = mkdtempSync(join(process.cwd(), "out", "chrome-profile-"));
 const chrome = spawn(chromeBinary, [
   "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
   "--no-first-run", "--window-size=1100,1000", "about:blank",
-], { stdio: ["ignore", "ignore", "pipe"] });
+], { stdio: ["ignore", "ignore", "pipe"], detached: true }); // own process group
 const exited = new Promise((done) => chrome.on("exit", done));
 let log = "";
 chrome.stderr.on("data", (chunk) => { log += chunk; });
@@ -143,7 +144,12 @@ try {
   console.log("ok  failed refresh hides old numbers and says so");
   socket.close();
 } finally {
-  chrome.kill();
+  // Kill the whole group: Chrome's child processes also write to the profile.
+  process.kill(-chrome.pid, "SIGKILL");
   await exited;
-  rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+  try {
+    rmSync(profile, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+  } catch (error) {
+    console.warn(`warning: could not remove ${profile}: ${error.code}`); // not a dashboard failure
+  }
 }
