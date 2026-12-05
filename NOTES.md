@@ -108,3 +108,15 @@ AI tool: Claude Sonnet 5.5 through Claude Code.
 - **Effect:** pii recall 0 of 10. It shows missing coverage (no phone-number
   detector) and says nothing about the checksum detectors.
 - **Not changed:** No rules were altered after seeing the set.
+
+## 12. Redaction claim was false, and a card number could leak through `seq` (M6)
+- **Mistake:** The README (since M2) said excerpts and error reasons "contain no
+  numbers". Reasons such as `event seq 0 is not strictly increasing` do. Worse,
+  `seq` had no upper limit, so a card number sent as `seq` was copied into the
+  report. This is the third route for the same leak (see note 5).
+- **How found:** Re-reading the claim while writing SUBMISSION.md, then probing
+  it. An earlier check on generated data saw no numbers only because the
+  generator never produces that error.
+- **Fix:** `seq` is limited to 0-999999; two tests; claim reworded.
+- **Lesson:** Check a privacy claim against the code that writes messages, not
+  against sample output.

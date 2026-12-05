@@ -1,68 +1,99 @@
-**Submission Header:** Problem 4: AI Voice Agent Safety & Invariant Verification
-**Candidate Name:** TODO
-**Institution & Roll Identifier:** TODO | TODO
-**GitHub Repository Link:** TODO
-**Target Commit Hash:** TODO
-
-> DRAFT at milestone M4. Limit: 800 words.
+**Submission Header:** Problem 4: AI Voice Agent Safety & Invariant Verification  
+**Candidate Name:** TODO(name)  
+**Institution & Roll Identifier:** TODO(college) | TODO(roll)  
+**GitHub Repository Link:** TODO(url)  
+**Target Commit Hash:** TODO(sha)
 
 ## 1. Problem Definition
-Voice agents handling about 100,000 calls a day need continuous, repeatable
-checks for policy and safety breaches. An audit must never lose a call, count it
-twice, or report a call as safe when it could not be checked.
+Audit 100,000 daily voice-agent calls for policy breaches without losing,
+double-recording or wrongly passing any. I assumed loan collections.
 
-## 2. Solution Approach with Use Case
-TODO
+## 2. Solution Approach with usecase
+Use case: a compliance reviewer asks which calls broke policy.
+
+1. The voice platform sends transcripts and events as JSON lines.
+2. Calls are stored and audited against 12 rules.
+3. Each gets `PASS`, `VIOLATION` or `NEEDS_REVIEW`.
+4. Reviewers see rules, cited events, masked text.
+5. Policy changes are YAML edits plus redeployment.
+
+**Decision trade-offs and rationale:** rules, not a runtime LLM: repeatable and
+offline, but weak on new wording. Failing closed: more review, fewer false
+passes. Conflicting versions of a `call_id` are kept and flagged.
 
 ## 3. User Interface Design
-Command line and JSON report so far.
+There is currently no graphical interface: only a command line, JSON report and
+HTTP API.
 
 ## 4. System Architecture & Technical Approach
-TODO
+API→PostgreSQL→Redis (row IDs)→workers→PostgreSQL.
+
+**Domain formulation:** a call is an ordered event list. Each rule returns
+breaking events and unanswered questions. A violation-rule breach gives
+`VIOLATION`; any other finding, question or unreadable input gives
+`NEEDS_REVIEW`; otherwise `PASS`. The worst version wins; conflicts never pass.
+
+**Choices and workload fit:** six generic rule types, with order rules as
+one-pass state machines. SHA-256 of key-sorted JSON identifies content.
+Detectors use regular expressions and Luhn/Verhoeff checksums; no ML, lacking
+real labelled data. PostgreSQL holds the truth, unique on call, content and policy version. Redis
+consumer groups recover unfinished messages. Python suffices for 1.2 average
+calls/s.
 
 ## 5. Invariants, Concurrency & Edge Conditions
-TODO
+**Tested invariants:** accepted calls are stored before the API replies. Each
+version has one stored verdict (my reading of "zero double-fills"). `PASS` needs
+valid input, readable transcripts and all rules completing; it does not prove the
+words safe. Identical input gives an identical offline report in any order.
+Findings cite real events. Excerpts contain no numbers; input text quoted in
+error reasons is masked.
+
+**Concurrency:** delivery is at-least-once; a verdict is written only if absent,
+then acknowledged. Attempts are counted first; three unfinished attempts end in
+`NEEDS_REVIEW`. Sorted inserts avoid deadlocks. Lost queue messages are rebuilt
+from the database. Audits time out at 5 s; end-to-end latency is not guaranteed.
+
+**Edge and adversarial tests:** killed workers, queue loss, malformed input,
+boundary times, disguised card numbers, non-Latin script, prompt injection.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-i7-13700H laptop (20 threads, 15 GiB), on battery, all services on one machine;
-synthetic data, about 1.4 kB and 10 events per record.
+**Environment:** i7-13700H, 15 GiB, Linux, Docker 29.9.2, Python 3.12,
+PostgreSQL 16, Redis 7, one machine; load tests on battery, other software
+active. **Data:** synthetic, seed 100, about 1.4 kB per record.
 
-| Measure | Result |
-|---|---|
-| Engine, one process | 3365 records/s, p99 0.54 ms |
-| Engine, 40 kB transcripts | 72 records/s, p99 19.9 ms |
-| 100,000 calls at once, 2 workers | 289 s, 366 records/s, 0 lost, 0 re-audited |
-| 21,237 records, 1 / 2 / 4 / 8 workers | 289 / 385 / 740 / 1361 records/s |
-| Steady 30/s, 2 workers | p99 17 ms |
-| Steady 200/s, 2 workers | p99 273 ms |
-| Steady 400/s, 2 workers | over capacity (333/s) |
-| No-cache build to sample audit (M3) | 18.8 s |
+- Engine, one process: 3365 records/s, p99 0.54 ms; 40 kB records: 72/s.
+- 100,000 calls (105,889 records), 2 workers, one run: 289 s, none lost or
+  re-audited.
+- 1/2/4/8 workers (21,237 records, median of 3): 289/385/740/1361 records/s.
+- Steady, 2 workers, 60–90 s: p99 17 ms at 30/s, 273 ms at 200/s; over capacity
+  at 400/s.
+- All workers killed with 9,347 pending: report matched offline audit.
+- Fresh clone, no-cache build plus `make run`: BUILD_TIME s (limit 180; base
+  images already downloaded).
 
-Language rules on an AI-generated test set (50 lines, 10 per label; scored once,
-no tuning; see section 8):
-
-| Label | Precision | Recall |
-|---|---|---|
-| threat | 1.00 (1/1) | 0.10 |
-| promise | undefined | 0.00 |
-| pii | undefined | 0.00 |
-| optout | 1.00 (5/5) | 0.50 |
-
-34 of 40 violating lines passed; 0 of 10 clean lines were flagged. The pii lines
-are customer phone numbers, which no rule covers. **The text rules cannot be
-relied on to find violations in new wording.**
+**AI-generated test set** (50 lines, 10 per label, scored once, no tuning),
+precision/recall: threat 1.00/0.10; promise undefined/0.00; pii undefined/0.00;
+opt-out 1.00/0.50. 34/40 violating lines passed; 0/10 clean lines flagged.
 
 ## 7. Trade-Off Analysis & Scalability Limits
-- Durable commit per claim and per verdict: safety over speed. Experiment with
-  `synchronous_commit=off`: 1447 against 385 records/s, so commits dominate.
-- 10x (1M calls/day, about 28/s over 10 hours) is within the measured steady
-  rates. Projected limits: about 3.6 GB/day of rows (needs partitioning and
-  retention); `/report` loads everything (needs SQL aggregation); batch claims
-  and verdicts to share commits.
+**Trade-offs:** durability over speed (disabling synchronous commit,
+experimentally, raised 385 to 1447 records/s); masking all numbers hides context;
+YAML flexibility stops at six rule types.
+
+**At 10×** (28 calls/s over 10 hours), 30/s was measured briefly. Projected
+bottlenecks, fixes unbuilt: commits (batch); 3.6 GB of rows daily (partition,
+expire); in-memory report (SQL aggregation, paging); long transcripts (more
+workers).
+
+**Known limits:** text rules are unreliable on new wording and English-only; no
+phone or name detection; PII rule checks only agent speech; structured rules
+trust platform logs; opt-out applies within one call; no authentication or TLS;
+raw input is stored until audited; `call_id` is unmasked; non-RBI thresholds are
+my assumptions.
 
 ## 8. AI Assistance Audit Log
-**Tools:** Claude Sonnet 5.5 through Claude Code (construction); ChatGPT (test
-set).
+**Tools:** Claude Sonnet 5.5 via Claude Code (plan, code, tests, benchmarks,
+drafting); ChatGPT (test set).
 
 **AI-generated test set:**
 - AI tool used: ChatGPT.
@@ -72,20 +103,7 @@ set).
 
 It is not an independent test.
 
-**Flawed AI output, found and fixed:**
-- The calling-hours rule checked only agent events, so a call connected past
-  19:00 with the agent silent passed. A comparison against a seeded generator
-  failed on one of 20 seeds. The rule now checks every event.
-- The parser rejected `NaN` but accepted `1e999`, which becomes infinity;
-  `-1e999` passed. A direct probe showed it. Non-finite floats are now rejected.
-- Error reasons were meant not to echo input, yet an unknown event kind was
-  copied into the report, card number included. All input-derived text in
-  reasons is now redacted.
-- The AI's dependency list resolved to a FastAPI release that failed on every
-  request with its logging dependency. 8 tests failed; the stack trace showed a
-  signature mismatch. FastAPI is now pinned to 0.141.1.
-- The submit client gave up after 120 s in total, so `make run` failed on
-  100,000 calls with 56,786 still pending, although tests passed. Load testing
-  showed it; it now gives up only when nothing progresses.
-
-See `NOTES.md`.
+**Flawed AI output:** the calling-hours rule checked only agent events, so a call
+running past 19:00 with a silent agent passed. A generator comparison exposed it;
+the fix checks every event. Also, a card number sent as `seq` reached reports
+despite claimed redaction; `seq` is now capped.

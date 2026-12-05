@@ -7,6 +7,8 @@ from zoneinfo import ZoneInfo
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StrictInt, field_validator, model_validator
 
 MAX_ID_LENGTH = 200
+# Sequence numbers are quoted in reports, so they must be too short to be an identifier.
+MAX_SEQ = 999_999
 
 Scalar = str | int | float | bool | None
 
@@ -21,7 +23,7 @@ class Event(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    seq: StrictInt = Field(ge=0)
+    seq: StrictInt = Field(ge=0, le=MAX_SEQ)
     at: AwareDatetime
     kind: str = Field(min_length=1, max_length=MAX_ID_LENGTH)
     speaker: Literal["agent", "customer", "system"]
