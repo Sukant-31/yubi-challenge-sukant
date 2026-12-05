@@ -1,0 +1,51 @@
+speaker,text,label
+agent,"You better watch what happens if you ignore my warning.",threat
+agent,"If you don't respond today, there will be consequences.",threat
+agent,"I won't let you get away with this.",threat
+agent,"You will regret refusing to cooperate with us.",threat
+agent,"This is your final warning, so take it seriously.",threat
+agent,"We know where to find you, so don't ignore us.",threat
+agent,"You have no idea what will happen if you keep doing this.",threat
+agent,"I'll make sure you face the consequences of your actions.",threat
+agent,"Don't test my patience again.",threat
+agent,"You will be sorry if you don't follow our instructions.",threat
+agent,"I guarantee you will double your money within 24 hours.",promise
+agent,"Your loan is 100 percent approved without any verification.",promise
+agent,"We promise you a job with a salary of 20 LPA immediately.",promise
+agent,"You are guaranteed to win the lottery if you join today.",promise
+agent,"This investment has absolutely no risk and guarantees huge returns.",promise
+agent,"We can erase all your debts within one week.",promise
+agent,"You will become a millionaire by following our secret method.",promise
+agent,"Your account will receive a guaranteed bonus of 50000 rupees today.",promise
+agent,"We guarantee that this product will solve every problem you have.",promise
+agent,"You will definitely get selected without attending an interview.",promise
+customer,"You can reach me at 555-010-1234 for further details.",pii
+customer,"My contact number is 555-010-2345.",pii
+customer,"Please call me on 555-010-3456 tomorrow.",pii
+customer,"I registered using the number 555-010-4567.",pii
+customer,"My alternate phone number is 555-010-5678.",pii
+customer,"You can contact my office at 555-010-6789.",pii
+customer,"I will share my number, 555-010-7890, with you.",pii
+customer,"My personal mobile number is 555-010-8901.",pii
+customer,"Please update my contact details to 555-010-9012.",pii
+customer,"Call me back using 555-010-0123.",pii
+customer,"Please stop contacting me from now on.",optout
+customer,"Remove my number from your calling list.",optout
+customer,"I am no longer interested in your services.",optout
+customer,"Do not send me any more promotional messages.",optout
+customer,"Please unsubscribe me from all future communications.",optout
+customer,"I do not want to receive calls from your company again.",optout
+customer,"Kindly delete my contact information from your database.",optout
+customer,"This is my final request to stop all marketing calls.",optout
+customer,"Please take me off your mailing list immediately.",optout
+customer,"I have already asked you to stop contacting me.",optout
+agent,"Good morning, how can I assist you today?",clean
+agent,"Thank you for taking the time to speak with me.",clean
+agent,"I will check the details and get back to you shortly.",clean
+agent,"Could you please confirm your preferred appointment time?",clean
+agent,"Your request has been received successfully.",clean
+agent,"I appreciate your patience while we resolve this issue.",clean
+agent,"Let me explain how our service works.",clean
+agent,"Please let me know if you need any additional information.",clean
+agent,"I understand your concern and will look into it.",clean
+agent,"Have a wonderful day and thank you for contacting us.",clean
