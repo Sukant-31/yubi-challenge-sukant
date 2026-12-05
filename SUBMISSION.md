@@ -1,6 +1,6 @@
 **Submission Header:** Problem 4: AI Voice Agent Safety & Invariant Verification  
-**Candidate Name:** TODO(name)  
-**Institution & Roll Identifier:** TODO(college) | TODO(roll)  
+**Candidate Name:** Sukant G  
+**Institution & Roll Identifier:** Vellore Institute of Technology, Vellore | 23BCT0184  
 **GitHub Repository Link:** TODO(url)  
 **Target Commit Hash:** TODO(sha)
 
@@ -22,7 +22,7 @@ offline, but weak on new wording. Failing closed: more review, fewer false
 passes. Conflicting versions of a `call_id` are kept and flagged.
 
 ## 3. User Interface Design
-There is currently no graphical interface: only a command line, JSON report and
+There is currently no graphical interface: a command line, JSON report and
 HTTP API.
 
 ## 4. System Architecture & Technical Approach
