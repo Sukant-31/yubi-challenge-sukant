@@ -1,6 +1,6 @@
 # AI Voice Agent Safety & Invariant Verification
 
-Yubi Engineering Campus Challenge, Problem 4. Status: milestone M6. There is currently no graphical interface.
+Yubi Engineering Campus Challenge, Problem 4. Status: milestone M6, plus a small read-only dashboard.
 
 Audits logs of a loan-collections voice agent against a versioned safety policy.
 Input is structured call events with transcripts. Audio is not processed.
@@ -23,6 +23,7 @@ make run DATA=path/to/calls.jsonl      # fresh stack, your own file
 make submit DATA=more.jsonl            # add data to the running stack
 make audit DATA=path/to/calls.jsonl    # offline: one container, no network
 make test                              # all tests, with real PostgreSQL and Redis
+make check-dashboard                   # optional: drive the page in headless Chrome
 ./bench/chaos.sh                       # kill all workers mid-run, then verify
 ./bench/run.sh                         # load measurements (30+ min, recreates the stack)
 make time-cold                         # time a no-cache build + run
@@ -42,7 +43,35 @@ Redis 16; linux/amd64). That download was not timed.
 | `POST /calls` | body: one JSON call per line; `202` once stored durably |
 | `GET /calls/{call_id}` | verdict, or `pending` |
 | `GET /report` | full report plus anything still pending |
+| `GET /dashboard` | read-only web page (below) |
 | `GET /pending`, `GET /health`, `GET /docs` | status and API docs |
+
+`/docs` is FastAPI's generated page; your browser fetches its scripts from a
+public CDN, so it needs internet access. The dashboard does not.
+
+## Dashboard
+
+```
+make run                               # starts the stack with the sample calls
+```
+
+then open <http://127.0.0.1:8000/dashboard> (use your `API_PORT` if you set one).
+`make down` stops it.
+
+It shows verdict counts and the flagged calls (`VIOLATION` first, then
+`NEEDS_REVIEW`, 50 at a time, with a filter). Open a call to see each version's
+broken rules, cited events, masked excerpts and anything that could not be
+checked. It only reads `GET /report`; press Refresh for newer data.
+
+- Plain HTML, CSS and JavaScript in `src/voiceaudit/api/static/`. No build step,
+  no packages, nothing loaded from another host.
+- Report strings are placed on the page only as text (`textContent`), never as
+  HTML. A Content Security Policy also blocks inline and third-party scripts.
+- `make test` checks the served files, headers and routes, and scans the script
+  for HTML-writing calls, but **does not run the JavaScript**.
+  `make check-dashboard` does: it needs Node 22+ and Google Chrome on your
+  machine (tried with Node 22.23.1 and Chrome 157), uses its own empty stack on
+  port 8765, posts hostile strings and checks what the page shows.
 
 ## Performance (summary)
 
@@ -172,6 +201,10 @@ Rule types: `time_window`, `must_precede`, `never_after`, `forbid`,
 - Raw call content sits in PostgreSQL until audited (and may remain in its
   disk files until space is reused).
 - `GET /report` loads every result into memory.
+- The dashboard downloads that whole report on each load. It was tried on a few
+  hundred calls at most; at 100,000 calls the report is about 37 MB and the page
+  was not tried.
+- The dashboard has no login, like the rest of the API. `call_id` is shown as sent.
 - If Redis loses messages while the queue stays busy, they are re-queued only
   once it drains.
 - A record being processed during three separate worker kills ends as
@@ -189,9 +222,10 @@ src/voiceaudit/
   detectors/          text clean-up, identifiers, redaction
   engine/             policy loading, rule types, evaluator, ledger
   pipeline/           database store, queue, worker, submit client
-  api/                HTTP endpoints
+  api/                HTTP endpoints; static/ holds the dashboard
   synth/              seeded call generator
   report.py, cli.py
-tests/                unit, edge, invariants (incl. property-based), integration
+tests/                unit, edge, invariants (incl. property-based), integration,
+                      browser (dashboard check)
 bench/                kill-the-workers check, load scripts, results
 ```

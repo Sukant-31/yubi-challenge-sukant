@@ -3,12 +3,13 @@
 import io
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import psycopg
 import redis
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from psycopg_pool import PoolTimeout
 
 from voiceaudit.domain.records import read_records
@@ -20,6 +21,29 @@ from voiceaudit.report import build_report
 
 MAX_BODY_BYTES = 20_000_000
 log = logging.getLogger("voiceaudit.api")
+
+STATIC = Path(__file__).parent / "static"
+# URL -> (file, content type). A fixed list: no path from the request reaches the disk.
+DASHBOARD_FILES = {
+    "/dashboard": ("dashboard.html", "text/html"),
+    "/dashboard.js": ("dashboard.js", "text/javascript"),
+    "/dashboard.css": ("dashboard.css", "text/css"),
+}
+# The page may load only its own files and call only this server; no inline script.
+DASHBOARD_HEADERS = {
+    "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; "
+    "connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Cache-Control": "no-cache",
+}
+
+
+def serve_file(name: str, media_type: str):
+    def endpoint():
+        return FileResponse(STATIC / name, media_type=media_type, headers=DASHBOARD_HEADERS)
+
+    return endpoint
 
 
 def create_app(settings: Settings) -> FastAPI:
@@ -90,5 +114,8 @@ def create_app(settings: Settings) -> FastAPI:
     def health():
         store.pending_count(policy.version)
         return {"status": "ok", "policy_version": policy.version}
+
+    for url, (name, media_type) in DASHBOARD_FILES.items():
+        app.add_api_route(url, serve_file(name, media_type), methods=["GET"], include_in_schema=False)
 
     return app

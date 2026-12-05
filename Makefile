@@ -5,7 +5,7 @@ COMPOSE     = docker compose -p voiceaudit
 # Tests get their own project, so they never touch the running stack's data.
 TEST        = docker compose -p voiceaudit-test --profile test
 
-.PHONY: run up submit down audit build test time-cold
+.PHONY: run up submit down audit build test check-dashboard time-cold
 
 # One command: fresh stack, send the data through API -> queue -> workers ->
 # database, write the report. The stack stays up; `make down` removes it.
@@ -42,6 +42,16 @@ build:
 test:
 	$(TEST) build -q test
 	$(TEST) run --rm test; status=$$?; $(TEST) down --volumes --remove-orphans; exit $$status
+
+# Optional: needs Node 22+ and Chrome on the host. Uses its own empty stack on
+# port $(CHECK_PORT), so the data of a running stack is not touched.
+CHECK_PORT ?= 8765
+UI          = API_PORT=$(CHECK_PORT) docker compose -p voiceaudit-ui
+check-dashboard:
+	$(UI) down --volumes --remove-orphans
+	$(UI) up -d --build --wait --wait-timeout 120 postgres redis api worker
+	node tests/browser/check_dashboard.mjs http://127.0.0.1:$(CHECK_PORT) $(SCREENSHOT); \
+	status=$$?; $(UI) down --volumes --remove-orphans; exit $$status
 
 # Rebuild every layer without cache, then run. Base images are not re-pulled.
 time-cold:

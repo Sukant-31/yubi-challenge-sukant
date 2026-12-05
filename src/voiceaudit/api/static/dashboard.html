@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice agent audit</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Voice agent audit</h1>
+    <p id="policy"></p>
+    <button type="button" id="refresh">Refresh</button>
+  </header>
+  <main>
+    <p id="status" role="status">Loading…</p>
+    <noscript><p>This page needs JavaScript. The same data is at <a href="/report">/report</a>.</p></noscript>
+    <div id="results" hidden>
+      <section>
+        <h2>Verdict counts</h2>
+        <p class="note">Each call counts once; so does each record too broken to give a call_id.</p>
+        <dl id="counts"></dl>
+        <p id="pending" class="warning" hidden></p>
+      </section>
+      <section>
+        <h2>Flagged calls</h2>
+        <p class="note">PASS means no rule fired. It does not prove the words were safe.</p>
+        <div id="filters">
+          <button type="button" data-filter="ALL" aria-pressed="true">All flagged</button>
+          <button type="button" data-filter="VIOLATION" aria-pressed="false">Violations</button>
+          <button type="button" data-filter="NEEDS_REVIEW" aria-pressed="false">Needs review</button>
+        </div>
+        <p id="showing"></p>
+        <ul id="calls"></ul>
+        <button type="button" id="more" hidden>Show more</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
