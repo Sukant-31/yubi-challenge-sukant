@@ -30,17 +30,19 @@ CREATE TABLE IF NOT EXISTS records (
     duplicates     integer     NOT NULL DEFAULT 0,
     created_at     timestamptz NOT NULL DEFAULT now(),
     published_at   timestamptz,
+    finished_at    timestamptz,
     UNIQUE (call_key, content_hash, policy_version),
     CHECK (result IS NOT NULL OR raw IS NOT NULL),
     CHECK (result IS NULL OR raw IS NULL)
 );
+ALTER TABLE records ADD COLUMN IF NOT EXISTS finished_at timestamptz;
 CREATE INDEX IF NOT EXISTS records_pending ON records (created_at) WHERE result IS NULL;
 """
 _SCHEMA_LOCK = 724_001  # serialises concurrent start-up of API and workers
 
 _INSERT = """
-INSERT INTO records (call_key, content_hash, policy_version, raw, result, duplicates)
-VALUES (%s, %s, %s, %s, %s, %s)
+INSERT INTO records (call_key, content_hash, policy_version, raw, result, duplicates, finished_at)
+VALUES (%s, %s, %s, %s, %s, %s, CASE WHEN %s THEN clock_timestamp() END)
 ON CONFLICT (call_key, content_hash, policy_version)
 DO UPDATE SET duplicates = records.duplicates + EXCLUDED.duplicates + 1
 RETURNING id, (xmax = 0) AS inserted, result IS NULL AS pending
@@ -88,7 +90,8 @@ class Store:
                 result = None if record.call else _encode(audit_record(record, policy))
                 row = conn.execute(
                     _INSERT,
-                    (*key, policy.version, record.raw if record.call else None, result, times_seen[key] - 1),
+                    (*key, policy.version, record.raw if record.call else None, result, times_seen[key] - 1,
+                     result is not None),
                 ).fetchone()
                 record_id, inserted, pending = row
                 new += inserted
@@ -113,7 +116,8 @@ class Store:
         """Store the verdict once. A later writer changes nothing. Drops the raw input."""
         with self.pool.connection() as conn:
             cursor = conn.execute(
-                "UPDATE records SET result = %s, raw = NULL WHERE id = %s AND result IS NULL",
+                "UPDATE records SET result = %s, raw = NULL, finished_at = clock_timestamp() "
+                "WHERE id = %s AND result IS NULL",
                 (_encode(result), record_id),
             )
             return cursor.rowcount == 1

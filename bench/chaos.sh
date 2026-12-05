@@ -19,7 +19,7 @@ pending() {
         "import urllib.request,json; print(json.load(urllib.request.urlopen('http://127.0.0.1:8000/pending'))['pending_records'])"
 }
 
-$COMPOSE exec -T api python -m voiceaudit submit --timeout 600 --input - \
+$COMPOSE exec -T api python -m voiceaudit submit --input - \
     <"$work/calls.jsonl" >"$work/stack.json" &
 submitter=$!
 

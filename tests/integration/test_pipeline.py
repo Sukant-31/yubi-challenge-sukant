@@ -213,8 +213,9 @@ def test_raw_input_is_dropped_once_audited_and_never_stored_for_invalid_records(
     card = "4111111111111111"
     stack.send(make_call(("utterance", "agent", {}, f"card {card}")), b'{"call_id": "z", "pan": "' + card.encode() + b'"}')
     stack.drain(stack.worker())
-    for raw, result in stack.rows("raw, result"):
+    for raw, result, finished_at, created_at in stack.rows("raw, result, finished_at, created_at"):
         assert raw is None and card not in result
+        assert finished_at >= created_at
 
 
 @pytest.mark.parametrize("call_id", ["a\x00b", "a\ud800b"], ids=["nul", "surrogate"])

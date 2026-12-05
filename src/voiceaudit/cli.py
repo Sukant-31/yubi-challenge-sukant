@@ -67,7 +67,7 @@ def run_submit(args) -> int:
     stream = sys.stdin.buffer if args.input == "-" else open(args.input, "rb")
     try:
         with stream:
-            report, timings = submit(stream, args.url, args.timeout)
+            report, timings = submit(stream, args.url, args.stall_timeout)
     except (OSError, ValueError) as exc:  # TimeoutError and HTTP errors are OSErrors
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -107,7 +107,7 @@ def main(argv=None) -> int:
     send = commands.add_parser("submit", help="send a JSONL file to the API and wait for the report")
     send.add_argument("--input", required=True, help="path, or - for standard input")
     send.add_argument("--url", default="http://127.0.0.1:8000")
-    send.add_argument("--timeout", type=float, default=120)
+    send.add_argument("--stall-timeout", type=float, default=120, help="give up if nothing finishes for this long")
     send.set_defaults(handler=run_submit)
 
     args = parser.parse_args(argv)
