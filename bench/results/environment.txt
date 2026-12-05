@@ -1,0 +1,16 @@
+date: 2026-12-05T10:43:35+05:30
+commit: c50fea60181727c19349b14e7508d0e6c3de4d03
+uncommitted source changes: 0
+CPU(s):                                  20
+Model name:                              13th Gen Intel(R) Core(TM) i7-13700H
+CPU(s) scaling MHz:                      19%
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi        11Gi       421Mi       1.2Gi       4.7Gi       3.7Gi
+kernel: 7.2.11-200.fc44.x86_64
+cpu governor: performance
+on mains power: 0
+load average: 2.51 2.11 1.44
+Docker version 29.9.2, build a82e528
+Docker Compose version v5.6.1
+other containers running: 2, from an unrelated project, one restarting in a loop
+(names removed by hand after the run)

@@ -1,0 +1,5 @@
+voiceaudit-worker-2 mem=39.94MiB / 15.23GiB
+voiceaudit-worker-1 mem=39.45MiB / 15.23GiB
+voiceaudit-api-1 mem=330.2MiB / 15.23GiB
+voiceaudit-postgres-1 mem=163.9MiB / 15.23GiB
+voiceaudit-redis-1 mem=4.836MiB / 15.23GiB

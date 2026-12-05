@@ -4,7 +4,7 @@
 **GitHub Repository Link:** TODO
 **Target Commit Hash:** TODO
 
-> DRAFT at milestone M3. Limit: 800 words.
+> DRAFT at milestone M4. Limit: 800 words.
 
 ## 1. Problem Definition
 Voice agents handling about 100,000 calls a day need continuous, repeatable
@@ -24,11 +24,29 @@ TODO
 TODO
 
 ## 6. Empirical Benchmarks & Performance Metrics
-TODO: load and accuracy results (M4). Measured so far on an i7-13700H laptop:
-no-cache build to finished sample audit, 18.8 s.
+i7-13700H laptop (20 threads, 15 GiB), on battery, all services on one machine;
+synthetic data, about 1.4 kB and 10 events per record.
+
+| Measure | Result |
+|---|---|
+| Engine, one process | 3365 records/s, p99 0.54 ms |
+| Engine, 40 kB transcripts | 72 records/s, p99 19.9 ms |
+| 100,000 calls at once, 2 workers | 289 s, 366 records/s, 0 lost, 0 re-audited |
+| 21,237 records, 1 / 2 / 4 / 8 workers | 289 / 385 / 740 / 1361 records/s |
+| Steady 30/s, 2 workers | p99 17 ms |
+| Steady 200/s, 2 workers | p99 273 ms |
+| Steady 400/s, 2 workers | over capacity (333/s) |
+| No-cache build to sample audit (M3) | 18.8 s |
+
+Accuracy of language rules on independent sentences: **not yet measured**.
 
 ## 7. Trade-Off Analysis & Scalability Limits
-TODO
+- Durable commit per claim and per verdict: safety over speed. Experiment with
+  `synchronous_commit=off`: 1447 against 385 records/s, so commits dominate.
+- 10x (1M calls/day, about 28/s over 10 hours) is within the measured steady
+  rates. Projected limits: about 3.6 GB/day of rows (needs partitioning and
+  retention); `/report` loads everything (needs SQL aggregation); batch claims
+  and verdicts to share commits.
 
 ## 8. AI Assistance Audit Log
 **Tools:** Claude Sonnet 5.5 through Claude Code.
@@ -45,5 +63,8 @@ TODO
 - The AI's dependency list resolved to a FastAPI release that failed on every
   request with its logging dependency. 8 tests failed; the stack trace showed a
   signature mismatch. FastAPI is now pinned to 0.141.1.
+- The submit client gave up after 120 s in total, so `make run` failed on
+  100,000 calls with 56,786 still pending, although tests passed. Load testing
+  showed it; it now gives up only when nothing progresses.
 
 See `NOTES.md`.

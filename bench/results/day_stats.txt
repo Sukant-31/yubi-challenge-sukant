@@ -1,0 +1,133 @@
+10:56:08
+voiceaudit-test-run-5ec1629bbd02 cpu=0.69% mem=488.1MiB / 15.23GiB
+voiceaudit-worker-2 cpu=18.88% mem=41.12MiB / 15.23GiB
+voiceaudit-worker-1 cpu=18.20% mem=40.16MiB / 15.23GiB
+voiceaudit-api-1 cpu=68.63% mem=91.18MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=59.41% mem=186.5MiB / 15.23GiB
+voiceaudit-redis-1 cpu=5.92% mem=6.453MiB / 15.23GiB
+10:56:24
+voiceaudit-test-run-5ec1629bbd02 cpu=0.09% mem=488.3MiB / 15.23GiB
+voiceaudit-worker-2 cpu=16.16% mem=41.77MiB / 15.23GiB
+voiceaudit-worker-1 cpu=16.12% mem=41.11MiB / 15.23GiB
+voiceaudit-api-1 cpu=17.97% mem=78.68MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=44.29% mem=169.5MiB / 15.23GiB
+voiceaudit-redis-1 cpu=3.93% mem=7.613MiB / 15.23GiB
+10:56:41
+voiceaudit-test-run-5ec1629bbd02 cpu=0.09% mem=488.3MiB / 15.23GiB
+voiceaudit-worker-2 cpu=14.90% mem=42.23MiB / 15.23GiB
+voiceaudit-worker-1 cpu=15.88% mem=42.04MiB / 15.23GiB
+voiceaudit-api-1 cpu=17.96% mem=78.73MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=35.76% mem=167.2MiB / 15.23GiB
+voiceaudit-redis-1 cpu=3.87% mem=8.168MiB / 15.23GiB
+10:56:58
+voiceaudit-test-run-5ec1629bbd02 cpu=0.08% mem=488.1MiB / 15.23GiB
+voiceaudit-worker-2 cpu=15.18% mem=41.58MiB / 15.23GiB
+voiceaudit-worker-1 cpu=14.68% mem=42.28MiB / 15.23GiB
+voiceaudit-api-1 cpu=17.79% mem=79.11MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=41.26% mem=167.1MiB / 15.23GiB
+voiceaudit-redis-1 cpu=4.02% mem=8.363MiB / 15.23GiB
+10:57:15
+voiceaudit-test-run-5ec1629bbd02 cpu=0.08% mem=488.8MiB / 15.23GiB
+voiceaudit-worker-2 cpu=13.16% mem=40.85MiB / 15.23GiB
+voiceaudit-worker-1 cpu=14.56% mem=41.8MiB / 15.23GiB
+voiceaudit-api-1 cpu=16.95% mem=78.16MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=32.47% mem=168.1MiB / 15.23GiB
+voiceaudit-redis-1 cpu=4.05% mem=7.957MiB / 15.23GiB
+10:57:32
+voiceaudit-test-run-5ec1629bbd02 cpu=0.09% mem=488.8MiB / 15.23GiB
+voiceaudit-worker-2 cpu=15.86% mem=40.89MiB / 15.23GiB
+voiceaudit-worker-1 cpu=14.46% mem=41.31MiB / 15.23GiB
+voiceaudit-api-1 cpu=0.92% mem=78.54MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=42.26% mem=167.4MiB / 15.23GiB
+voiceaudit-redis-1 cpu=4.08% mem=6.863MiB / 15.23GiB
+10:57:49
+voiceaudit-test-run-5ec1629bbd02 cpu=0.08% mem=488.1MiB / 15.23GiB
+voiceaudit-worker-2 cpu=15.53% mem=41.86MiB / 15.23GiB
+voiceaudit-worker-1 cpu=15.59% mem=41.25MiB / 15.23GiB
+voiceaudit-api-1 cpu=0.73% mem=78.16MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=38.53% mem=168MiB / 15.23GiB
+voiceaudit-redis-1 cpu=4.46% mem=6.801MiB / 15.23GiB
+10:58:06
+voiceaudit-test-run-5ec1629bbd02 cpu=0.10% mem=488.1MiB / 15.23GiB
+voiceaudit-worker-2 cpu=16.08% mem=41.34MiB / 15.23GiB
+voiceaudit-worker-1 cpu=14.82% mem=41.87MiB / 15.23GiB
+voiceaudit-api-1 cpu=21.19% mem=79.72MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=40.71% mem=167.8MiB / 15.23GiB
+voiceaudit-redis-1 cpu=4.67% mem=7.297MiB / 15.23GiB
+10:58:24
+voiceaudit-test-run-5ec1629bbd02 cpu=0.12% mem=487.8MiB / 15.23GiB
+voiceaudit-worker-2 cpu=17.27% mem=41.52MiB / 15.23GiB
+voiceaudit-worker-1 cpu=18.93% mem=41.44MiB / 15.23GiB
+voiceaudit-api-1 cpu=21.20% mem=79.62MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=59.75% mem=168MiB / 15.23GiB
+voiceaudit-redis-1 cpu=5.66% mem=6.262MiB / 15.23GiB
+10:58:42
+voiceaudit-test-run-5ec1629bbd02 cpu=0.12% mem=488.8MiB / 15.23GiB
+voiceaudit-worker-2 cpu=19.05% mem=40.87MiB / 15.23GiB
+voiceaudit-worker-1 cpu=18.95% mem=41.8MiB / 15.23GiB
+voiceaudit-api-1 cpu=21.61% mem=78.97MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=45.21% mem=166.8MiB / 15.23GiB
+voiceaudit-redis-1 cpu=3.78% mem=5.734MiB / 15.23GiB
+10:58:59
+voiceaudit-test-run-5ec1629bbd02 cpu=0.11% mem=488.1MiB / 15.23GiB
+voiceaudit-worker-2 cpu=16.83% mem=41.78MiB / 15.23GiB
+voiceaudit-worker-1 cpu=18.25% mem=41.66MiB / 15.23GiB
+voiceaudit-api-1 cpu=1.23% mem=78.06MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=45.68% mem=167.7MiB / 15.23GiB
+voiceaudit-redis-1 cpu=5.05% mem=6.293MiB / 15.23GiB
+10:59:16
+voiceaudit-test-run-5ec1629bbd02 cpu=0.10% mem=487.9MiB / 15.23GiB
+voiceaudit-worker-2 cpu=16.38% mem=42.8MiB / 15.23GiB
+voiceaudit-worker-1 cpu=16.09% mem=41.36MiB / 15.23GiB
+voiceaudit-api-1 cpu=22.46% mem=78.22MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=46.48% mem=167.5MiB / 15.23GiB
+voiceaudit-redis-1 cpu=4.72% mem=6.508MiB / 15.23GiB
+10:59:33
+voiceaudit-test-run-5ec1629bbd02 cpu=0.12% mem=487.9MiB / 15.23GiB
+voiceaudit-worker-2 cpu=23.30% mem=41.88MiB / 15.23GiB
+voiceaudit-worker-1 cpu=23.56% mem=41.84MiB / 15.23GiB
+voiceaudit-api-1 cpu=2.60% mem=84.5MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=37.81% mem=168.1MiB / 15.23GiB
+voiceaudit-redis-1 cpu=5.73% mem=6.664MiB / 15.23GiB
+10:59:50
+voiceaudit-test-run-5ec1629bbd02 cpu=0.10% mem=487.9MiB / 15.23GiB
+voiceaudit-worker-2 cpu=18.81% mem=40.79MiB / 15.23GiB
+voiceaudit-worker-1 cpu=16.57% mem=40.4MiB / 15.23GiB
+voiceaudit-api-1 cpu=21.39% mem=78.27MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=39.63% mem=167.5MiB / 15.23GiB
+voiceaudit-redis-1 cpu=5.57% mem=5.902MiB / 15.23GiB
+11:00:07
+voiceaudit-test-run-5ec1629bbd02 cpu=0.10% mem=487.9MiB / 15.23GiB
+voiceaudit-worker-2 cpu=18.51% mem=41.61MiB / 15.23GiB
+voiceaudit-worker-1 cpu=18.95% mem=42.08MiB / 15.23GiB
+voiceaudit-api-1 cpu=18.04% mem=91.41MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=39.79% mem=168.6MiB / 15.23GiB
+voiceaudit-redis-1 cpu=5.42% mem=6.219MiB / 15.23GiB
+11:00:24
+voiceaudit-test-run-5ec1629bbd02 cpu=0.13% mem=488.8MiB / 15.23GiB
+voiceaudit-worker-2 cpu=16.30% mem=42.12MiB / 15.23GiB
+voiceaudit-worker-1 cpu=16.35% mem=41.55MiB / 15.23GiB
+voiceaudit-api-1 cpu=7.66% mem=89.26MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=28.56% mem=167.8MiB / 15.23GiB
+voiceaudit-redis-1 cpu=4.80% mem=7.062MiB / 15.23GiB
+11:00:41
+voiceaudit-test-run-5ec1629bbd02 cpu=0.11% mem=487.9MiB / 15.23GiB
+voiceaudit-worker-2 cpu=19.10% mem=42.06MiB / 15.23GiB
+voiceaudit-worker-1 cpu=17.78% mem=42.11MiB / 15.23GiB
+voiceaudit-api-1 cpu=22.89% mem=78.85MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=37.27% mem=168.8MiB / 15.23GiB
+voiceaudit-redis-1 cpu=5.09% mem=6.273MiB / 15.23GiB
+11:00:58
+voiceaudit-test-run-5ec1629bbd02 cpu=98.83% mem=706.5MiB / 15.23GiB
+voiceaudit-worker-2 cpu=0.06% mem=39.43MiB / 15.23GiB
+voiceaudit-worker-1 cpu=0.07% mem=39.19MiB / 15.23GiB
+voiceaudit-api-1 cpu=20.58% mem=330.7MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=4.04% mem=168.4MiB / 15.23GiB
+voiceaudit-redis-1 cpu=3.09% mem=6.324MiB / 15.23GiB
+11:01:15
+voiceaudit-test-run-5ec1629bbd02 cpu=98.89% mem=812.3MiB / 15.23GiB
+voiceaudit-worker-2 cpu=0.07% mem=39.47MiB / 15.23GiB
+voiceaudit-worker-1 cpu=0.05% mem=39.96MiB / 15.23GiB
+voiceaudit-api-1 cpu=18.06% mem=329.7MiB / 15.23GiB
+voiceaudit-postgres-1 cpu=3.26% mem=168.7MiB / 15.23GiB
+voiceaudit-redis-1 cpu=3.01% mem=5.223MiB / 15.23GiB

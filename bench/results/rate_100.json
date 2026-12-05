@@ -1,0 +1,1 @@
+{"mode": "rate", "label": "", "target_per_s": 100.0, "seconds": 60.0, "calls": 6000, "verdicts_stored": 6000, "achieved_per_s": 100.04009264144678, "load_generator_late_s": 0.00012946128845214844, "due_to_verdict_s": {"n": 6000, "p50": 0.015188932418823242, "p95": 0.0257718563079834, "p99": 0.0973811149597168, "max": 0.533627986907959}}

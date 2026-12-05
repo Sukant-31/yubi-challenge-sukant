@@ -73,3 +73,28 @@ AI tool: Claude Sonnet 5.5 through Claude Code.
   dependency and pinned `fastapi==0.141.1`; the lockfiles were regenerated.
 - **Lesson:** A hash-locked build is reproducible, not necessarily working. Only
   a test that sends a real request showed this.
+
+## 8. `make run` failed on a day's volume (M3 bug, found in M4)
+- **Mistake:** The AI gave the submit client a 120 s limit on the *whole* wait.
+  Any batch needing longer made `make run` exit with an error, although the
+  workers were fine. All 179 tests passed; none used a large batch.
+- **How found:** Running the committed code on 100,000 calls:
+  `error: 56786 records still pending after 120s`.
+- **Fix:** Give up only when nothing finishes for 120 s. Two unit tests. The same
+  file then completed (`make run` exit 0 after 292 s).
+
+## 9. Long job run in the foreground (M4)
+- **Mistake:** The AI started the 100,000-call run as a foreground command with
+  no log file. It was interrupted and left a running stack, an empty report file
+  and no timing.
+- **How found:** The user interrupted and asked for a check of leftovers.
+- **Fix:** Saved logs, removed the stack, regenerated the input, ran in the
+  background with logs. Result files are only renamed into place on success.
+
+## 10. Unrelated container names almost committed (M4)
+- **Mistake:** The AI's environment capture listed every running container,
+  including those of an unrelated private project, into a results file meant for
+  a repository that may be public.
+- **How found:** Reviewing the result files before committing them.
+- **Fix:** Removed the names by hand (marked in the file); the script now records
+  only a count.

@@ -1,0 +1,1 @@
+{"mode": "rate", "label": "about the 10-hour-day average", "target_per_s": 3.0, "seconds": 120.0, "calls": 360, "verdicts_stored": 360, "achieved_per_s": 3.008146718579083, "load_generator_late_s": 0.00011110305786132812, "due_to_verdict_s": {"n": 360, "p50": 0.011207818984985352, "p95": 0.01424860954284668, "p99": 0.01682114601135254, "max": 0.5149688720703125}}

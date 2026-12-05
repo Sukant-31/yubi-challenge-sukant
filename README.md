@@ -1,6 +1,6 @@
 # AI Voice Agent Safety & Invariant Verification
 
-Yubi Engineering Campus Challenge, Problem 4. Status: milestone M3.
+Yubi Engineering Campus Challenge, Problem 4. Status: milestone M4 (load measured; language-rule accuracy pending).
 
 Audits logs of a loan-collections voice agent against a versioned safety policy.
 Input is structured call events with transcripts. Audio is not processed.
@@ -24,6 +24,7 @@ make submit DATA=more.jsonl            # add data to the running stack
 make audit DATA=path/to/calls.jsonl    # offline: one container, no network
 make test                              # all tests, with real PostgreSQL and Redis
 ./bench/chaos.sh                       # kill all workers mid-run, then verify
+./bench/run.sh                         # load measurements (30+ min, recreates the stack)
 make time-cold                         # time a no-cache build + run
 API_PORT=8080 make run                 # if port 8000 is taken
 WORKERS=4 make run                     # more workers
@@ -42,6 +43,17 @@ Redis 16; linux/amd64). That download was not timed.
 | `GET /calls/{call_id}` | verdict, or `pending` |
 | `GET /report` | full report plus anything still pending |
 | `GET /pending`, `GET /health`, `GET /docs` | status and API docs |
+
+## Performance (summary)
+
+Measured on one laptop on battery, synthetic data; details and conditions in
+[`bench/RESULTS.md`](bench/RESULTS.md).
+
+- 100,000 calls sent at once, 2 workers: all verdicts stored in 289 s
+  (366 records/s), none lost or audited twice.
+- Steady 200 calls/s: p99 0.27 s from due to stored verdict. 400/s is over
+  capacity with 2 workers.
+- 21,237-record batches: 385 records/s with 2 workers, 1361 with 8.
 
 ## Execution flow
 
@@ -173,5 +185,5 @@ src/voiceaudit/
   synth/              seeded call generator
   report.py, cli.py
 tests/                unit, edge, invariants (incl. property-based), integration
-bench/                kill-the-workers check
+bench/                kill-the-workers check, load scripts, results
 ```

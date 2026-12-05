@@ -41,8 +41,8 @@ environment() {
         echo "load average: $(cut -d' ' -f1-3 /proc/loadavg)"
         docker --version
         docker compose version
-        echo "other containers running:"
-        docker ps --format '  {{.Names}} {{.Status}}' | grep -v voiceaudit || echo "  none"
+        # A count only: names of unrelated containers do not belong in the repo.
+        echo "other containers running: $(docker ps --format '{{.Names}}' | grep -cv voiceaudit || true)"
     } >"$OUT/environment.txt"
     cat "$OUT/environment.txt"
 }
