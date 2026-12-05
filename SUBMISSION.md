@@ -15,7 +15,6 @@ Use case: a compliance reviewer asks which calls broke policy.
 2. Calls are stored and audited against 12 rules.
 3. Each gets `PASS`, `VIOLATION` or `NEEDS_REVIEW`.
 4. Reviewers see rules, cited events, masked text.
-5. Policy changes are YAML edits plus redeployment.
 
 **Decision trade-offs and rationale:** rules, not a runtime LLM: repeatable and
 offline, but weak on new wording. Failing closed: more review, fewer false
@@ -34,24 +33,21 @@ breaking events and unanswered questions. A violation-rule breach gives
 `NEEDS_REVIEW`; otherwise `PASS`. The worst version wins; conflicts never pass.
 
 **Choices and workload fit:** six generic rule types, with order rules as
-one-pass state machines. SHA-256 of key-sorted JSON identifies content.
-Detectors use regular expressions and Luhn/Verhoeff checksums; no ML, lacking
-real labelled data. PostgreSQL holds the truth, unique on call, content and policy version. Redis
-consumer groups recover unfinished messages. Python suffices for 1.2 average
-calls/s.
+one-pass state machines. Detectors use regular expressions and Luhn/Verhoeff
+checksums; no ML, lacking real labelled data. PostgreSQL holds the truth, unique
+on call, content and policy version. Redis consumer groups recover unfinished
+messages. Python suffices for 1.2 average calls/s.
 
 ## 5. Invariants, Concurrency & Edge Conditions
 **Tested invariants:** accepted calls are stored before the API replies. Each
 version has one stored verdict (my reading of "zero double-fills"). `PASS` needs
-valid input, readable transcripts and all rules completing; it does not prove the
-words safe. Identical input gives an identical offline report in any order.
-Findings cite real events. Excerpts contain no numbers; input text quoted in
-error reasons is masked.
+valid input, readable transcripts and all rules completing; it does not prove
+the words safe. Excerpts contain no numbers; input text quoted in error reasons
+is masked.
 
 **Concurrency:** delivery is at-least-once; a verdict is written only if absent,
 then acknowledged. Attempts are counted first; three unfinished attempts end in
-`NEEDS_REVIEW`. Sorted inserts avoid deadlocks. Lost queue messages are rebuilt
-from the database. Audits time out at 5 s; end-to-end latency is not guaranteed.
+`NEEDS_REVIEW`. Audits time out at 5 s; end-to-end latency is not guaranteed.
 
 **Edge and adversarial tests:** killed workers, queue loss, malformed input,
 boundary times, disguised card numbers, non-Latin script, prompt injection.
@@ -77,8 +73,8 @@ opt-out 1.00/0.50. 34/40 violating lines passed; 0/10 clean lines flagged.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 **Trade-offs:** durability over speed (disabling synchronous commit,
-experimentally, raised 385 to 1447 records/s); masking all numbers hides context;
-YAML flexibility stops at six rule types.
+experimentally, raised 385 to 1447 records/s); masking all numbers hides
+context.
 
 **At 10×** (28 calls/s over 10 hours), 30/s was measured briefly. Projected
 bottlenecks, fixes unbuilt: commits (batch); 3.6 GB of rows daily (partition,
