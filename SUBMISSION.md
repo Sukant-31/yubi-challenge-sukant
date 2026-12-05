@@ -21,12 +21,11 @@ offline, but weak on new wording. Failing closed: more review, fewer false
 passes. Conflicting versions of a `call_id` are kept and flagged.
 
 ## 3. User Interface Design
-One read-only page at `/dashboard`, served by the API: plain HTML, CSS and
-JavaScript, no build step or CDN. It shows verdict counts, filterable flagged
-calls, and each call's broken rules with masked evidence. Transcript data is
-inserted only as text, backed by a Content Security Policy. It loads the whole
-report; large datasets are untested. A command line, JSON report and HTTP API
-also exist.
+A read-only page at `/dashboard` (plain HTML, CSS, JavaScript; no build step or
+CDN) shows verdict counts, flagged calls, broken rules and masked evidence.
+Transcript data is inserted only as text, backed by a Content Security Policy. It
+loads the whole report; large datasets are untested. Command line and HTTP API
+remain.
 
 ## 4. System Architecture & Technical Approach
 API→PostgreSQL→Redis (row IDs)→workers→PostgreSQL.
