@@ -98,3 +98,13 @@ AI tool: Claude Sonnet 5.5 through Claude Code.
 - **How found:** Reviewing the result files before committing them.
 - **Fix:** Removed the names by hand (marked in the file); the script now records
   only a count.
+
+## 11. Asked for a `pii` label without saying what it covers (M4)
+- **Mistake:** The AI asked for test lines labelled `pii` ("personal data") and
+  gave no scope: the shipped rule covers only card, Aadhaar and PAN numbers, read
+  out by the agent. All 10 `pii` lines supplied were customers giving phone
+  numbers.
+- **How found:** Checking the file's speaker and label counts before scoring.
+- **Effect:** pii recall 0 of 10. It shows missing coverage (no phone-number
+  detector) and says nothing about the checksum detectors.
+- **Not changed:** No rules were altered after seeing the set.

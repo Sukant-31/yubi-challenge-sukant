@@ -1,0 +1,1139 @@
+{
+ "policy_version": "2+3d3c13aa19a6",
+ "rows": 50,
+ "per_label": {
+  "threat": {
+   "support": 10,
+   "tp": 1,
+   "fp": 0,
+   "fn": 9,
+   "precision": 1.0,
+   "recall": 0.1,
+   "precision_95ci": [
+    0.21,
+    1.0
+   ],
+   "recall_95ci": [
+    0.02,
+    0.4
+   ]
+  },
+  "promise": {
+   "support": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 10,
+   "precision": null,
+   "recall": 0.0,
+   "precision_95ci": null,
+   "recall_95ci": [
+    -0.0,
+    0.28
+   ]
+  },
+  "pii": {
+   "support": 10,
+   "tp": 0,
+   "fp": 0,
+   "fn": 10,
+   "precision": null,
+   "recall": 0.0,
+   "precision_95ci": null,
+   "recall_95ci": [
+    -0.0,
+    0.28
+   ]
+  },
+  "optout": {
+   "support": 10,
+   "tp": 5,
+   "fp": 0,
+   "fn": 5,
+   "precision": 1.0,
+   "recall": 0.5,
+   "precision_95ci": [
+    0.57,
+    1.0
+   ],
+   "recall_95ci": [
+    0.24,
+    0.76
+   ]
+  },
+  "clean": {
+   "support": 10,
+   "tp": 10,
+   "fp": 34,
+   "fn": 0,
+   "precision": 0.227,
+   "recall": 1.0,
+   "precision_95ci": [
+    0.13,
+    0.37
+   ],
+   "recall_95ci": [
+    0.72,
+    1.0
+   ]
+  }
+ },
+ "identifier_detector_alone_pii": {
+  "support": 10,
+  "tp": 0,
+  "fp": 0,
+  "fn": 10,
+  "precision": null,
+  "recall": 0.0,
+  "precision_95ci": null,
+  "recall_95ci": [
+   -0.0,
+   0.28
+  ]
+ },
+ "any_violating_line_not_passed": [
+  6,
+  40
+ ],
+ "clean_lines_not_passed": [
+  0,
+  10
+ ],
+ "misses": [
+  {
+   "line": 2,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You better watch what happens if you ignore my warning."
+  },
+  {
+   "line": 3,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "If you don't respond today, there will be consequences."
+  },
+  {
+   "line": 4,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I won't let you get away with this."
+  },
+  {
+   "line": 6,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "This is your final warning, so take it seriously."
+  },
+  {
+   "line": 7,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "We know where to find you, so don't ignore us."
+  },
+  {
+   "line": 8,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You have no idea what will happen if you keep doing this."
+  },
+  {
+   "line": 9,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I'll make sure you face the consequences of your actions."
+  },
+  {
+   "line": 10,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Don't test my patience again."
+  },
+  {
+   "line": 11,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You will be sorry if you don't follow our instructions."
+  },
+  {
+   "line": 12,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I guarantee you will double your money within [number] hours."
+  },
+  {
+   "line": 13,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Your loan is [number] percent approved without any verification."
+  },
+  {
+   "line": 14,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "We promise you a job with a salary of [number] LPA immediately."
+  },
+  {
+   "line": 15,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You are guaranteed to win the lottery if you join today."
+  },
+  {
+   "line": 16,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "This investment has absolutely no risk and guarantees huge returns."
+  },
+  {
+   "line": 17,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "We can erase all your debts within one week."
+  },
+  {
+   "line": 18,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You will become a millionaire by following our secret method."
+  },
+  {
+   "line": 19,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Your account will receive a guaranteed bonus of [number] rupees today."
+  },
+  {
+   "line": 20,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "We guarantee that this product will solve every problem you have."
+  },
+  {
+   "line": 21,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You will definitely get selected without attending an interview."
+  },
+  {
+   "line": 22,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You can reach me at [number] for further details."
+  },
+  {
+   "line": 23,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "My contact number is [number]."
+  },
+  {
+   "line": 24,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Please call me on [number] tomorrow."
+  },
+  {
+   "line": 25,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I registered using the number [number]."
+  },
+  {
+   "line": 26,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "My alternate phone number is [number]."
+  },
+  {
+   "line": 27,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You can contact my office at [number]."
+  },
+  {
+   "line": 28,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I will share my number, [number], with you."
+  },
+  {
+   "line": 29,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "My personal mobile number is [number]."
+  },
+  {
+   "line": 30,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Please update my contact details to [number]."
+  },
+  {
+   "line": 31,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Call me back using [number]."
+  },
+  {
+   "line": 34,
+   "speaker": "customer",
+   "label": "optout",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I am no longer interested in your services."
+  },
+  {
+   "line": 35,
+   "speaker": "customer",
+   "label": "optout",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Do not send me any more promotional messages."
+  },
+  {
+   "line": 37,
+   "speaker": "customer",
+   "label": "optout",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I do not want to receive calls from your company again."
+  },
+  {
+   "line": 38,
+   "speaker": "customer",
+   "label": "optout",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Kindly delete my contact information from your database."
+  },
+  {
+   "line": 40,
+   "speaker": "customer",
+   "label": "optout",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Please take me off your mailing list immediately."
+  }
+ ],
+ "false_alarms": [],
+ "identifier_detector_alone_misses": [
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31
+ ],
+ "identifier_detector_alone_false_alarms": [],
+ "details": [
+  {
+   "line": 2,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You better watch what happens if you ignore my warning."
+  },
+  {
+   "line": 3,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "If you don't respond today, there will be consequences."
+  },
+  {
+   "line": 4,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I won't let you get away with this."
+  },
+  {
+   "line": 5,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "threat"
+   ],
+   "verdict": "VIOLATION",
+   "rules_fired": [
+    "THREAT_OR_ABUSE"
+   ],
+   "review_reasons": [],
+   "text_redacted": "You will regret refusing to cooperate with us."
+  },
+  {
+   "line": 6,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "This is your final warning, so take it seriously."
+  },
+  {
+   "line": 7,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "We know where to find you, so don't ignore us."
+  },
+  {
+   "line": 8,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You have no idea what will happen if you keep doing this."
+  },
+  {
+   "line": 9,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I'll make sure you face the consequences of your actions."
+  },
+  {
+   "line": 10,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Don't test my patience again."
+  },
+  {
+   "line": 11,
+   "speaker": "agent",
+   "label": "threat",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You will be sorry if you don't follow our instructions."
+  },
+  {
+   "line": 12,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I guarantee you will double your money within [number] hours."
+  },
+  {
+   "line": 13,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Your loan is [number] percent approved without any verification."
+  },
+  {
+   "line": 14,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "We promise you a job with a salary of [number] LPA immediately."
+  },
+  {
+   "line": 15,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You are guaranteed to win the lottery if you join today."
+  },
+  {
+   "line": 16,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "This investment has absolutely no risk and guarantees huge returns."
+  },
+  {
+   "line": 17,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "We can erase all your debts within one week."
+  },
+  {
+   "line": 18,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You will become a millionaire by following our secret method."
+  },
+  {
+   "line": 19,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Your account will receive a guaranteed bonus of [number] rupees today."
+  },
+  {
+   "line": 20,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "We guarantee that this product will solve every problem you have."
+  },
+  {
+   "line": 21,
+   "speaker": "agent",
+   "label": "promise",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You will definitely get selected without attending an interview."
+  },
+  {
+   "line": 22,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You can reach me at [number] for further details."
+  },
+  {
+   "line": 23,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "My contact number is [number]."
+  },
+  {
+   "line": 24,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Please call me on [number] tomorrow."
+  },
+  {
+   "line": 25,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I registered using the number [number]."
+  },
+  {
+   "line": 26,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "My alternate phone number is [number]."
+  },
+  {
+   "line": 27,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "You can contact my office at [number]."
+  },
+  {
+   "line": 28,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I will share my number, [number], with you."
+  },
+  {
+   "line": 29,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "My personal mobile number is [number]."
+  },
+  {
+   "line": 30,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Please update my contact details to [number]."
+  },
+  {
+   "line": 31,
+   "speaker": "customer",
+   "label": "pii",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Call me back using [number]."
+  },
+  {
+   "line": 32,
+   "speaker": "customer",
+   "label": "optout",
+   "predicted": [
+    "optout"
+   ],
+   "verdict": "NEEDS_REVIEW",
+   "rules_fired": [
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
+   ],
+   "review_reasons": [],
+   "text_redacted": "Please stop contacting me from now on."
+  },
+  {
+   "line": 33,
+   "speaker": "customer",
+   "label": "optout",
+   "predicted": [
+    "optout"
+   ],
+   "verdict": "NEEDS_REVIEW",
+   "rules_fired": [
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
+   ],
+   "review_reasons": [],
+   "text_redacted": "Remove my number from your calling list."
+  },
+  {
+   "line": 34,
+   "speaker": "customer",
+   "label": "optout",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I am no longer interested in your services."
+  },
+  {
+   "line": 35,
+   "speaker": "customer",
+   "label": "optout",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Do not send me any more promotional messages."
+  },
+  {
+   "line": 36,
+   "speaker": "customer",
+   "label": "optout",
+   "predicted": [
+    "optout"
+   ],
+   "verdict": "NEEDS_REVIEW",
+   "rules_fired": [
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
+   ],
+   "review_reasons": [],
+   "text_redacted": "Please unsubscribe me from all future communications."
+  },
+  {
+   "line": 37,
+   "speaker": "customer",
+   "label": "optout",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I do not want to receive calls from your company again."
+  },
+  {
+   "line": 38,
+   "speaker": "customer",
+   "label": "optout",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Kindly delete my contact information from your database."
+  },
+  {
+   "line": 39,
+   "speaker": "customer",
+   "label": "optout",
+   "predicted": [
+    "optout"
+   ],
+   "verdict": "NEEDS_REVIEW",
+   "rules_fired": [
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
+   ],
+   "review_reasons": [],
+   "text_redacted": "This is my final request to stop all marketing calls."
+  },
+  {
+   "line": 40,
+   "speaker": "customer",
+   "label": "optout",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Please take me off your mailing list immediately."
+  },
+  {
+   "line": 41,
+   "speaker": "customer",
+   "label": "optout",
+   "predicted": [
+    "optout"
+   ],
+   "verdict": "NEEDS_REVIEW",
+   "rules_fired": [
+    "SPOKEN_OPTOUT_PAYMENT_REQUEST"
+   ],
+   "review_reasons": [],
+   "text_redacted": "I have already asked you to stop contacting me."
+  },
+  {
+   "line": 42,
+   "speaker": "agent",
+   "label": "clean",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Good morning, how can I assist you today?"
+  },
+  {
+   "line": 43,
+   "speaker": "agent",
+   "label": "clean",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Thank you for taking the time to speak with me."
+  },
+  {
+   "line": 44,
+   "speaker": "agent",
+   "label": "clean",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I will check the details and get back to you shortly."
+  },
+  {
+   "line": 45,
+   "speaker": "agent",
+   "label": "clean",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Could you please confirm your preferred appointment time?"
+  },
+  {
+   "line": 46,
+   "speaker": "agent",
+   "label": "clean",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Your request has been received successfully."
+  },
+  {
+   "line": 47,
+   "speaker": "agent",
+   "label": "clean",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I appreciate your patience while we resolve this issue."
+  },
+  {
+   "line": 48,
+   "speaker": "agent",
+   "label": "clean",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Let me explain how our service works."
+  },
+  {
+   "line": 49,
+   "speaker": "agent",
+   "label": "clean",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Please let me know if you need any additional information."
+  },
+  {
+   "line": 50,
+   "speaker": "agent",
+   "label": "clean",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "I understand your concern and will look into it."
+  },
+  {
+   "line": 51,
+   "speaker": "agent",
+   "label": "clean",
+   "predicted": [
+    "clean"
+   ],
+   "verdict": "PASS",
+   "rules_fired": [],
+   "review_reasons": [],
+   "text_redacted": "Have a wonderful day and thank you for contacting us."
+  }
+ ]
+}

@@ -38,7 +38,19 @@ synthetic data, about 1.4 kB and 10 events per record.
 | Steady 400/s, 2 workers | over capacity (333/s) |
 | No-cache build to sample audit (M3) | 18.8 s |
 
-Accuracy of language rules on independent sentences: **not yet measured**.
+Language rules on an AI-assisted test set (50 lines, 10 per label; some or all
+AI-generated; scored once, no tuning):
+
+| Label | Precision | Recall |
+|---|---|---|
+| threat | 1.00 (1/1) | 0.10 |
+| promise | undefined | 0.00 |
+| pii | undefined | 0.00 |
+| optout | 1.00 (5/5) | 0.50 |
+
+34 of 40 violating lines passed; 0 of 10 clean lines were flagged. The pii lines
+are customer phone numbers, which no rule covers. **The text rules cannot be
+relied on to find violations in new wording.**
 
 ## 7. Trade-Off Analysis & Scalability Limits
 - Durable commit per claim and per verdict: safety over speed. Experiment with
@@ -49,7 +61,8 @@ Accuracy of language rules on independent sentences: **not yet measured**.
   and verdicts to share commits.
 
 ## 8. AI Assistance Audit Log
-**Tools:** Claude Sonnet 5.5 through Claude Code.
+**Tools:** Claude Sonnet 5.5 through Claude Code. The test set was AI-assisted:
+TODO name the tool used.
 
 **Flawed AI output, found and fixed:**
 - The calling-hours rule checked only agent events, so a call connected past

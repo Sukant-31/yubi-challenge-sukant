@@ -1,6 +1,6 @@
 # AI Voice Agent Safety & Invariant Verification
 
-Yubi Engineering Campus Challenge, Problem 4. Status: milestone M4 (load measured; language-rule accuracy pending).
+Yubi Engineering Campus Challenge, Problem 4. Status: milestone M4 (load and language rules measured).
 
 Audits logs of a loan-collections voice agent against a versioned safety policy.
 Input is structured call events with transcripts. Audio is not processed.
@@ -146,7 +146,10 @@ Rule types: `time_window`, `must_precede`, `never_after`, `forbid`,
 ## Current limits
 
 - **Language rules are weak on unseen wording.** `PASS` does not mean the
-  transcript is safe. In an informal probe, six violating lines written without
+  transcript is safe. On an AI-assisted test set (some or all AI-generated),
+  34 of 40 violating lines passed: recall 0.10 for threats, 0.00 for promises,
+  0.00 for pii (customer phone numbers, which no rule covers), 0.50 for spoken
+  opt-outs. See [`bench/ACCURACY.md`](bench/ACCURACY.md). Earlier, in an informal probe, six violating lines written without
   matching patterns all passed, for example "Someone might break your legs if
   this stays unpaid", "Kindly refrain from ringing this number" and Romanised
   Hindi "Mujhe dobara phone mat karna". "Do not call me a defaulter" was wrongly

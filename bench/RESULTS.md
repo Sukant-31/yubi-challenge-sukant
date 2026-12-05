@@ -1,7 +1,7 @@
 # Load measurements (M4)
 
 Raw output is in `bench/results/`. Reproduce with `./bench/run.sh`.
-**Accuracy of the language rules on independent sentences has not been measured.**
+Scores for the language rules on an AI-assisted test set are in [ACCURACY.md](ACCURACY.md).
 
 ## Conditions
 
